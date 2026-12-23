@@ -9,6 +9,24 @@
 ## The reframe (why this is bigger than a booking app)
 Urban Company sells to individual homes and fights for discovery house-by-house. This concept sells **once to a society** (RWA/facility manager) and distributes to every flat inside. The moat is the closed ecosystem: verified workers, gate audit trail, fixed rate card, consolidated settlement.
 
+## Problems & how BharatFlow Societies solves them (locked teaching map, 23 Dec 2026)
+Core problem: inside premium gated communities, home/facility services run on phone calls, guard registers, visiting cards and cash bargaining. Everyone loses time, money or trust.
+
+| # | Problem (who feels it) | Old way | BharatFlow Societies solution | Result |
+|---|---|---|---|---|
+| 1 | Can't find a trusted plumber/electrician/cleaner quickly (Resident) | Ask guard/neighbours, Google, wait days | Book from society-approved verified pool inside the app, pick slot, worker assigned by trade | Right worker in minutes, known before arrival |
+| 2 | Price fear & door-step bargaining (Resident) | "Kitna lagega?" after work is done; hidden material costs | Society-signed fixed rate card quoted **before** confirmation; materials MRP + disclosed markup with photo bill | Price known upfront; no awkward negotiation |
+| 3 | Worker delayed/refused at gate (Resident + Worker) | Paper register, guard calls flat to confirm, queues | Per-booking gate pass code; guard verifies in seconds, entry/exit logged | Smooth entry, full audit trail |
+| 4 | Facility desk drowned in complaint calls (Facility manager/RWA) | Phone-tag, no ticket history, follow-up forgotten | Live job board: every resident + common-area job tracked to completion, overdue visible | Desk load drops; nothing falls through cracks |
+| 5 | Common-area repairs untracked & billed opaquely (Society) | Contractor cash bills, committee disputes every month | Facility tickets raised in-app; one monthly society statement separates resident vs society-payable work | Clean monthly settlement the committee can defend |
+| 6 | Unverified strangers reaching flats (Security) | Register names nobody re-checks; vague purposes | Only society-approved workers are bookable; guard sees today's expected list only | Security knows exactly who is inside, for which flat, till when |
+| 7 | Poor work, no accountability (Resident + Society) | Worker disappears; no record, no redo path | OTP-confirmed completion, before/after + material photos, per-job rating; bad performers exit the pool | Quality becomes visible and enforceable |
+| 8 | Workers depend on word-of-mouth, irregular income, late cash (Worker) | Tea-stall referrals, cash collection fights, gate humiliation | Steady society job flow, respectful digital entry, **weekly Friday payout** (commission on labour only), portable rating reputation | Dignified, predictable earnings — best workers stay |
+| 9 | Money leakage in cash economy (Society + Resident) | Inflated material bills, duplicate common-area billing, no trail | Digital fare + material actuals on every job; platform fee transparent; resident-pay vs society-pay always separated | Every rupee traceable to a job, flat and worker |
+| 10 | Absent owners / tenants can't coordinate repairs (Owner/Tenant) | Calls to caretakers/guards, repeated explanations | Flat-verified login + full job history per flat (photo bills, ratings) accessible anytime | Repair runs itself while owner travels |
+
+**What it does NOT solve yet (honest limits):** it organises existing worker supply — it doesn't create skilled workers; emergency 24×7 availability, daily-maid trust, insurance/liability cover, material logistics, and real backend accounts/payments (Razorpay, camera QR scan, WhatsApp notifications) are the advanced upgrade road ahead. Pilot success is measured, not assumed: bookings/week, gate time vs register, no-show rate, resident rating, payout timeliness, facility-desk calls reduced.
+
 ## Actors
 - **Resident** — verified by flat/unit (society invite code), books in-flat jobs
 - **Society admin** (RWA committee / facility manager) — approves rate card, worker pool, sees all tickets & monthly settlement
