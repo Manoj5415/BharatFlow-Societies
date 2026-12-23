@@ -146,6 +146,8 @@ function Site({ bookings, openPortal }: { bookings: LocalBooking[]; openPortal: 
             society has approved, fares fixed in advance, and a guard who verifies entry with a
             scan — not a paper register.
           </p>
+          <div className="gold-rule" aria-hidden="true" />
+          <p className="hero-serif-line">Excellence is an inheritance — every visit, every worker, every fare, considered.</p>
           <div className="hero-cta">
             <button className="btn btn-primary btn-lg" onClick={openPortal}>
               Book a service →
@@ -153,6 +155,13 @@ function Site({ bookings, openPortal }: { bookings: LocalBooking[]; openPortal: 
             <a className="btn btn-outline-gold btn-lg" href="#pilot">
               Bring it to my society
             </a>
+          </div>
+
+          <div className="concierge-strip" aria-label="Service promises">
+            <span>Fixed society fares</span>
+            <span>Verified workers</span>
+            <span>Gate-approved entry</span>
+            <span>Weekly worker payouts</span>
           </div>
 
           <div className="preview-card">
@@ -222,14 +231,17 @@ function Site({ bookings, openPortal }: { bookings: LocalBooking[]; openPortal: 
         </p>
         <div className="cards">
           <article className="dark-card">
+            <span className="sc-number">01</span>
             <h3>QR pass, per booking</h3>
             <p>Every job carries its own pass code and time window. No code, no entry — and no stranger reaches a flat on a vague "some work" story.</p>
           </article>
           <article className="dark-card">
+            <span className="sc-number">02</span>
             <h3>Fixed fares, no bargaining</h3>
             <p>The rate card is approved by your society in advance. Quote first, work second, bill exactly as quoted — materials photographed and itemised.</p>
           </article>
           <article className="dark-card">
+            <span className="sc-number">03</span>
             <h3>Paid weekly, fairly</h3>
             <p>Workers are paid by the platform every week at a transparent commission on labour only. Dignified pay keeps the best workers inside your gates.</p>
           </article>
@@ -264,6 +276,72 @@ function Site({ bookings, openPortal }: { bookings: LocalBooking[]; openPortal: 
           <PriceTier name="Premium" amount="₹39/flat/mo" points={["Everything in Community", "Common-area AMC ticketing", "Priority emergency slots", "Multi-tower reporting"]} />
         </div>
         <p className="fine center">Test prices for pilot validation. Plus platform commission on labour only — workers keep materials at full value.</p>
+      </section>
+
+      <section className="band alt">
+        <div className="split-grid">
+          <div>
+            <p className="eyebrow-dark-left">For Committees &amp; Facility Teams</p>
+            <h2>Less chaos at the desk.<br />More trust at the gate.</h2>
+            <ul className="benefit-list">
+              <li>Every worker entering a flat is society-approved, named, and logged — no register archaeology after an incident.</li>
+              <li>One approved rate card ends resident overcharge complaints and door-step bargaining.</li>
+              <li>Common-area repairs move from phone-tag to tracked tickets with a single monthly statement.</li>
+              <li>Residents rate every job, so quality is visible to the committee — and poor performers quietly exit the pool.</li>
+            </ul>
+          </div>
+          <article className="dark-card pilot-targets">
+            <span className="sc-number">30</span>
+            <h3>Days that decide it</h3>
+            <p>The pilot is judged on measured targets, agreed with your facility team on day one:</p>
+            <ul>
+              <li>Bookings completed per week</li>
+              <li>Gate entry time vs the paper register</li>
+              <li>No-show rate per worker</li>
+              <li>Resident rating per job</li>
+              <li>Worker payout timeliness — every Friday</li>
+            </ul>
+            <p className="fine-light">Targets, not promises. If the pilot misses, the society owes nothing.</p>
+          </article>
+        </div>
+      </section>
+
+      <section className="band">
+        <h2>Questions, answered plainly</h2>
+        <div className="faq-wrap">
+          <details className="faq">
+            <summary>Who verifies the workers?</summary>
+            <p>Each worker is onboarded with ID proof and a trade skill check, then approved into that society's closed pool before their first booking. Unapproved workers simply never appear in the app.</p>
+          </details>
+          <details className="faq">
+            <summary>Who decides the fares?</summary>
+            <p>Your committee/facility team signs the rate card before launch — visit and labour rates per service, materials at MRP plus a disclosed markup. Residents see the full quote before confirming. No haggling at the door.</p>
+          </details>
+          <details className="faq">
+            <summary>How do payments work?</summary>
+            <p>Residents pay per job (UPI, or clubbed into the maintenance bill if your society prefers). Common-area work goes on one monthly society invoice. Workers are paid by BharatFlow every Friday — commission applies to labour only, never materials.</p>
+          </details>
+          <details className="faq">
+            <summary>What does the 30-day pilot cost?</summary>
+            <p>Nothing. We run concierge operations manually inside one society — signed rate card, verified pool, gate passes — and measure the agreed targets together. You continue only if the numbers convince your committee.</p>
+          </details>
+          <details className="faq">
+            <summary>Can residents still call their own plumber?</summary>
+            <p>Of course — some residents have relationships we respect. But booked-through-BharatFlow work comes with a fixed fare, a verified worker, a gate audit trail, and a rating record. Most residents switch once they feel the difference.</p>
+          </details>
+        </div>
+      </section>
+
+      <section className="band band-dark cta-dark">
+        <p className="eyebrow-gold">Begin With One Society</p>
+        <h2>Bring BharatFlow<br />to your community.</h2>
+        <p className="cta-serif-line">Premium streets begin at the gate.</p>
+        <div className="hero-cta center-cta">
+          <button className="btn btn-primary btn-lg" onClick={openPortal}>
+            Open the society portal →
+          </button>
+          <a className="btn btn-ghost btn-lg" href="#pilot">See the pilot</a>
+        </div>
       </section>
     </main>
   );
