@@ -389,12 +389,73 @@ function statusPill(status: Booking["status"]): string {
     case "Checked-in": return "pill pill-dark";
     case "Awaiting confirmation": return "pill pill-clay";
     case "Assigned": return "pill pill-platinum";
+    case "Cancelled": return "pill pill-clay";
     default: return "pill pill-platinum";
   }
 }
 
 function workerName(id: string | null): string {
   return WORKERS.find((w) => w.id === id)?.name ?? "Awaiting assignment";
+}
+
+function MobileTabs({ role, active, onSelect }: { role: Role; active: string; onSelect: (k: string) => void }) {
+  const items: Record<Role, { key: string; label: string; href: string; primary?: boolean }[]> = {
+    resident: [
+      { key: "book", label: "Book", href: "#res-book", primary: true },
+      { key: "jobs", label: "My Jobs", href: "#res-jobs" },
+      { key: "top", label: "Roles", href: "#portal-top" },
+    ],
+    guard: [
+      { key: "verify", label: "Verify", href: "#guard-verify", primary: true },
+      { key: "expected", label: "Expected", href: "#guard-expected" },
+      { key: "top", label: "Roles", href: "#portal-top" },
+    ],
+    worker: [
+      { key: "jobs", label: "My Jobs", href: "#worker-jobs", primary: true },
+      { key: "earn", label: "Earnings", href: "#worker-earnings" },
+      { key: "top", label: "Roles", href: "#portal-top" },
+    ],
+    admin: [
+      { key: "board", label: "Board", href: "#admin-board", primary: true },
+      { key: "settle", label: "Settle", href: "#admin-settle" },
+      { key: "workers", label: "Workers", href: "#admin-workers" },
+      { key: "top", label: "Roles", href: "#portal-top" },
+    ],
+  };
+  return (
+    <nav className="mobile-tabbar" aria-label="Sections">
+      {items[role].map((it) => (
+        <a
+          key={it.key}
+          href={it.href}
+          onClick={() => onSelect(it.key)}
+          className={[it.primary ? "mobile-tab primary" : "mobile-tab", active === it.key ? "active" : ""].join(" ").trim()}
+        >
+          {it.label}
+        </a>
+      ))}
+    </nav>
+  );
+}
+
+function JobTimeline({ status }: { status: Booking["status"] }) {
+  if (status === "Cancelled") return <p className="muted">Booking cancelled.</p>;
+  const steps = ["Booked", "Assigned", "Checked-in", "In progress", "Completed"];
+  const idx =
+    status === "Requested" ? 0 :
+    status === "Assigned" ? 1 :
+    status === "Checked-in" ? 2 :
+    status === "In progress" || status === "Awaiting confirmation" ? 3 : 4;
+  return (
+    <div className="timeline" aria-label={`Job progress: ${status}`}>
+      {steps.map((s, i) => (
+        <div key={s} className={i <= idx ? "tl-step done" : "tl-step"}>
+          <span className="tl-dot" />
+          <span>{s}</span>
+        </div>
+      ))}
+    </div>
+  );
 }
 
 function Portal(p: PortalProps) {
@@ -409,6 +470,12 @@ function Portal(p: PortalProps) {
   const [guardCheckedCode, setGuardCheckedCode] = useState("");
   const [workerId, setWorkerId] = useState("w1");
   const [materials, setMaterials] = useState<Record<string, string>>({});
+  const [photoName, setPhotoName] = useState("");
+  const [emergency, setEmergency] = useState(false);
+  const [mobileTab, setMobileTab] = useState("book");
+  const [guardQuery, setGuardQuery] = useState("");
+  const [adminFilter, setAdminFilter] = useState("All");
+  const [adminQuery, setAdminQuery] = useState("");
 
   const rate = rateFor(category);
   const myBookings = p.bookings.filter(
@@ -429,6 +496,24 @@ function Portal(p: PortalProps) {
   const selectedWorker = WORKERS.find((w) => w.id === workerId);
   const workerCompleted = workerJobs.filter((b) => b.status === "Completed");
   const workerPayoutDue = workerCompleted.reduce((s, b) => s + workerPayout(b), 0);
+  const filteredExpected = expectedToday.filter((b) => {
+    const q = guardQuery.trim().toUpperCase();
+    if (!q) return true;
+    return `${b.passCode} ${workerName(b.workerId)} ${b.flat} ${b.category}`.toUpperCase().includes(q);
+  });
+  const adminFiltered = p.bookings.filter((b) => {
+    const q = adminQuery.trim().toLowerCase();
+    const matchesQuery =
+      !q || `${b.passCode} ${b.residentName} ${b.flat} ${b.category} ${workerName(b.workerId)}`.toLowerCase().includes(q);
+    const matchesFilter =
+      adminFilter === "All" ? true :
+      adminFilter === "Open" ? b.status !== "Completed" && b.status !== "Cancelled" :
+      adminFilter === "Completed" ? b.status === "Completed" :
+      adminFilter === "Society" ? b.societyJob :
+      adminFilter === "Emergency" ? b.priority === "Emergency" :
+      b.status === adminFilter;
+    return matchesQuery && matchesFilter;
+  });
 
   function makeBooking(base: Omit<LocalBooking, "id" | "passCode" | "createdLabel">): LocalBooking {
     return {
@@ -457,9 +542,13 @@ function Portal(p: PortalProps) {
       baseFare: rate.baseFare,
       materialCost: 0,
       status: w ? "Assigned" : "Requested",
+      priority: emergency ? "Emergency" : "Standard",
+      photoName: photoName || undefined,
     });
     p.addBooking(b);
     setIssue("");
+    setPhotoName("");
+    setEmergency(false);
     p.flash(`Booked ✓ ${b.passCode} — ${workerName(w?.id ?? null)} will arrive in your slot. Show this pass at the gate.`);
   }
 
@@ -495,7 +584,7 @@ function Portal(p: PortalProps) {
   }
 
   return (
-    <main className="appwrap">
+    <main className="appwrap" id="portal-top">
       <div className="app-head">
         <div>
           <p className="eyebrow dark">{SAMPLE_SOCIETY}</p>
@@ -516,23 +605,35 @@ function Portal(p: PortalProps) {
 
       {p.banner && <p className="banner ok">{p.banner}</p>}
       {p.bannerErr && <p className="banner err">{p.bannerErr}</p>}
+      <MobileTabs role={p.role} active={mobileTab} onSelect={setMobileTab} />
 
       {p.role === "resident" && (
         <>
-          <section className="panel">
+          <section className="panel" id="res-book">
             <h3>Book a service — fixed society fare</h3>
             <form onSubmit={submitResident}>
+              <span className="field-label">Choose a service</span>
+              <div className="service-chips" role="group" aria-label="Services">
+                {RATES.map((r) => (
+                  <button
+                    key={r.category}
+                    type="button"
+                    className={category === r.category ? "chip-card selected" : "chip-card"}
+                    onClick={() => setCategory(r.category)}
+                    aria-pressed={category === r.category}
+                  >
+                    <strong>{r.title}</strong>
+                    <span className="chip-fare">{formatINR(r.baseFare)} fixed</span>
+                    <span className="chip-time">{r.typicalTime}</span>
+                  </button>
+                ))}
+              </div>
               <div className="form-grid">
                 <label className="field">Your name
                   <input value={residentName} onChange={(e) => setResidentName(e.target.value)} />
                 </label>
                 <label className="field">Flat
                   <input value={flat} onChange={(e) => setFlat(e.target.value)} />
-                </label>
-                <label className="field">Service
-                  <select value={category} onChange={(e) => setCategory(e.target.value as Category)}>
-                    {RATES.map((r) => <option key={r.category} value={r.category}>{r.title} — {formatINR(r.baseFare)}</option>)}
-                  </select>
                 </label>
                 <label className="field">Preferred window
                   <select value={slot} onChange={(e) => setSlot(e.target.value)}>
@@ -543,15 +644,34 @@ function Portal(p: PortalProps) {
               <label className="field">Describe the issue
                 <textarea rows={3} value={issue} onChange={(e) => setIssue(e.target.value)} placeholder="e.g. Kitchen sink leaking at the pipe joint, water dripping since morning…" />
               </label>
-              <div className="quote-box">
-                <strong>Society fixed fare: {formatINR(rate.baseFare)}</strong>
-                <span> — {rate.includes}. Materials, if needed, billed at MRP + disclosed markup with photo proof. No bargaining, no surprises.</span>
+              <div className="attach-row">
+                <label className="btn btn-ghost-dark btn-sm attach-btn">
+                  Attach a photo
+                  <input
+                    type="file"
+                    accept="image/*"
+                    hidden
+                    onChange={(e) => setPhotoName(e.target.files?.[0]?.name ?? "")}
+                  />
+                </label>
+                {photoName && <span className="chip-attached">{photoName}</span>}
+                <label className="emergency-toggle">
+                  <input type="checkbox" checked={emergency} onChange={(e) => setEmergency(e.target.checked)} />
+                  Emergency — today itself
+                </label>
               </div>
-              <button className="btn btn-primary" type="submit">Confirm booking</button>
+              <div className="quote-bar">
+                <div>
+                  <span className="quote-bar-label">Society fixed fare</span>
+                  <strong>{formatINR(rate.baseFare)}</strong>
+                  <span className="quote-bar-note"> · materials at MRP + disclosed markup · no bargaining</span>
+                </div>
+                <button className="btn btn-primary" type="submit">Confirm booking</button>
+              </div>
             </form>
           </section>
 
-          <section className="panel">
+          <section className="panel" id="res-jobs">
             <h3>My bookings</h3>
             {myBookings.length === 0 ? (
               <p className="empty">No bookings yet for {residentName} · {flat}. Book your first service above.</p>
@@ -565,12 +685,23 @@ function Portal(p: PortalProps) {
                     </div>
                     <p className="muted">{b.issue}</p>
                     <p className="muted">{b.slotLabel} · {workerName(b.workerId)}{b.workerId ? ` · ★ ${WORKERS.find((w) => w.id === b.workerId)?.rating.toFixed(1)}` : ""}</p>
+                    {(b.priority === "Emergency" || b.photoName) && (
+                      <p className="muted">{b.priority === "Emergency" ? "Emergency job · " : ""}{b.photoName ? `Photo attached: ${b.photoName}` : ""}</p>
+                    )}
+                    <JobTimeline status={b.status} />
                     <div className="pass-box">
                       <span className="pass-label">GATE PASS — show this code</span>
                       <span className="pass-code">{b.passCode}</span>
                       <span className="pass-sub">{b.flat} · {b.slotLabel}</span>
                     </div>
                     <p className="muted">Fare <strong>{formatINR(totalCharged(b))}</strong> (fixed {formatINR(b.baseFare)}{b.materialCost ? ` + materials ${formatINR(b.materialCost)}` : ""})</p>
+                    {(b.status === "Requested" || b.status === "Assigned") && (
+                      <div className="status-actions">
+                        <button className="btn btn-ghost-dark btn-sm" onClick={() => { p.patch(b.id, { status: "Cancelled" }); p.flash(`${b.passCode} cancelled. No charge.`); }}>
+                          Cancel booking
+                        </button>
+                      </div>
+                    )}
                     {b.status === "Awaiting confirmation" && (
                       <div className="status-actions">
                         <button className="btn btn-primary btn-sm" onClick={() => { p.patch(b.id, { status: "Completed" }); p.flash(`Confirmed ✓ ${b.passCode} settled at ${formatINR(totalCharged(b))}.`); }}>
@@ -578,6 +709,15 @@ function Portal(p: PortalProps) {
                         </button>
                       </div>
                     )}
+                    {b.status === "Completed" && !b.rating && (
+                      <div className="status-actions rate-row">
+                        <span className="muted">Rate this job:</span>
+                        {[1, 2, 3, 4, 5].map((s) => (
+                          <button key={s} type="button" className="star-btn" aria-label={`Rate ${s} stars`} onClick={() => { p.patch(b.id, { rating: s }); p.flash(`Thanks — rated ★${s} for ${b.passCode}.`); }}>★</button>
+                        ))}
+                      </div>
+                    )}
+                    {b.status === "Completed" && b.rating && <p className="muted">You rated this job ★{b.rating}</p>}
                   </article>
                 ))}
               </div>
@@ -588,7 +728,7 @@ function Portal(p: PortalProps) {
 
       {p.role === "guard" && (
         <>
-          <section className="panel">
+          <section className="panel" id="guard-verify">
             <h3>Verify a gate pass</h3>
             <p className="muted">Worker shows their booking code at the gate. Match it here before allowing entry — no code, no entry for booked work.</p>
             <form
@@ -629,24 +769,25 @@ function Portal(p: PortalProps) {
             {guardCheckedCode && !guardFound && <p className="banner err">No booking for {guardCheckedCode} — entry not allowed on this code.</p>}
           </section>
 
-          <section className="panel">
+          <section className="panel" id="guard-expected">
             <h3>Expected today — society-approved workers only</h3>
-            {expectedToday.length === 0 ? (
-              <p className="empty">Nobody expected right now. Bookings appear here the moment a resident or the facility team creates them.</p>
+            <input className="search" placeholder="Filter by pass, worker, flat or service…" value={guardQuery} onChange={(e) => setGuardQuery(e.target.value)} aria-label="Filter expected workers" />
+            {filteredExpected.length === 0 ? (
+              <p className="empty">Nobody matches right now. Bookings appear here the moment a resident or the facility team creates them.</p>
             ) : (
               <div className="table-scroll">
                 <table>
                   <thead><tr><th>Pass</th><th>Worker</th><th>Trade</th><th>Flat / Area</th><th>Window</th><th>Status</th><th>Gate</th></tr></thead>
                   <tbody>
-                    {expectedToday.map((b) => (
+                    {filteredExpected.map((b) => (
                       <tr key={b.id}>
-                        <td><strong>{b.passCode}</strong></td>
-                        <td>{workerName(b.workerId)}</td>
-                        <td>{b.category}</td>
-                        <td>{b.flat}</td>
-                        <td>{b.slotLabel}</td>
-                        <td><span className={statusPill(b.status)}>{b.status}</span>{b.exited ? " · exited ✓" : ""}</td>
-                        <td>
+                        <td data-label="Pass"><strong>{b.passCode}</strong></td>
+                        <td data-label="Worker">{workerName(b.workerId)}</td>
+                        <td data-label="Trade">{b.category}</td>
+                        <td data-label="Flat / Area">{b.flat}</td>
+                        <td data-label="Window">{b.slotLabel}</td>
+                        <td data-label="Status"><span className={statusPill(b.status)}>{b.status}</span>{b.exited ? " · exited ✓" : ""}</td>
+                        <td data-label="Gate">
                           <span className="gate-actions">
                             {b.status === "Assigned" && (
                               <button className="btn btn-primary btn-sm" onClick={() => { p.patch(b.id, { status: "Checked-in", checkedInLabel: "Checked in · Guard verified" }); p.flash(`${b.passCode} checked in ✓`); }}>Check in</button>
@@ -668,7 +809,7 @@ function Portal(p: PortalProps) {
 
       {p.role === "worker" && (
         <>
-          <section className="panel">
+          <section className="panel" id="worker-earnings">
             <h3>I am</h3>
             <label className="field worker-select">Worker profile
               <select value={workerId} onChange={(e) => setWorkerId(e.target.value)}>
@@ -689,7 +830,7 @@ function Portal(p: PortalProps) {
             </div>
           </section>
 
-          <section className="panel">
+          <section className="panel" id="worker-jobs">
             <h3>My jobs — {selectedWorker?.name}</h3>
             {workerJobs.length === 0 ? (
               <p className="empty">No jobs assigned to {selectedWorker?.name} yet. Book this trade as a resident and watch it land here.</p>
@@ -703,6 +844,7 @@ function Portal(p: PortalProps) {
                     </div>
                     <p className="muted">{b.issue}</p>
                     <p className="muted">{b.flat} · {b.slotLabel} · Fixed fare {formatINR(b.baseFare)}{b.materialCost ? ` + materials ${formatINR(b.materialCost)}` : ""} · Your payout {formatINR(workerPayout(b))}</p>
+                    <JobTimeline status={b.status} />
                     <div className="status-actions">
                       {(b.status === "Assigned" || b.status === "Checked-in") && (
                         <button className="btn btn-primary btn-sm" onClick={() => p.patch(b.id, { status: "In progress" })}>Start job</button>
@@ -758,7 +900,7 @@ function Portal(p: PortalProps) {
             </form>
           </section>
 
-          <section className="panel">
+          <section className="panel" id="admin-settle">
             <h3>Monthly settlement (demo)</h3>
             <div className="kpis">
               <Kpi label="Resident collections" value={formatINR(residentCollections.reduce((s, b) => s + totalCharged(b), 0))} sub={`${residentCollections.length} flat jobs · UPI`} />
@@ -789,21 +931,27 @@ function Portal(p: PortalProps) {
             )}
           </section>
 
-          <section className="panel">
+          <section className="panel" id="admin-board">
             <h3>Live job board</h3>
+            <div className="filter-row" role="group" aria-label="Filter jobs">
+              {["All", "Open", "Completed", "Society", "Emergency"].map((f) => (
+                <button key={f} type="button" className={adminFilter === f ? "tab active" : "tab"} onClick={() => setAdminFilter(f)}>{f}</button>
+              ))}
+            </div>
+            <input className="search" placeholder="Search pass, resident, flat, worker…" value={adminQuery} onChange={(e) => setAdminQuery(e.target.value)} aria-label="Search jobs" />
             <div className="table-scroll">
               <table>
                 <thead><tr><th>Pass</th><th>Flat / Area</th><th>Resident</th><th>Service</th><th>Worker</th><th>Fare</th><th>Status</th></tr></thead>
                 <tbody>
-                  {p.bookings.map((b) => (
+                  {adminFiltered.map((b) => (
                     <tr key={b.id}>
-                      <td><strong>{b.passCode}</strong></td>
-                      <td>{b.flat}</td>
-                      <td>{b.residentName}</td>
-                      <td>{b.category}{b.societyJob ? " · Society" : ""}</td>
-                      <td>{workerName(b.workerId)}</td>
-                      <td>{formatINR(totalCharged(b))}</td>
-                      <td><span className={statusPill(b.status)}>{b.status}</span></td>
+                      <td data-label="Pass"><strong>{b.passCode}</strong></td>
+                      <td data-label="Flat / Area">{b.flat}</td>
+                      <td data-label="Resident">{b.residentName}</td>
+                      <td data-label="Service">{b.category}{b.societyJob ? " · Society" : ""}{b.priority === "Emergency" ? " · Emergency" : ""}</td>
+                      <td data-label="Worker">{workerName(b.workerId)}</td>
+                      <td data-label="Fare">{formatINR(totalCharged(b))}</td>
+                      <td data-label="Status"><span className={statusPill(b.status)}>{b.status}</span></td>
                     </tr>
                   ))}
                 </tbody>
@@ -811,7 +959,7 @@ function Portal(p: PortalProps) {
             </div>
           </section>
 
-          <section className="panel">
+          <section className="panel" id="admin-workers">
             <h3>Society-approved worker pool</h3>
             <div className="table-scroll">
               <table>

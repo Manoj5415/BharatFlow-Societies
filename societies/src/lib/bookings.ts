@@ -69,7 +69,8 @@ export type BookingStatus =
   | "Checked-in"
   | "In progress"
   | "Awaiting confirmation"
-  | "Completed";
+  | "Completed"
+  | "Cancelled";
 
 export interface Booking {
   id: string;
@@ -85,6 +86,9 @@ export interface Booking {
   materialCost: number;
   status: BookingStatus;
   createdLabel: string;
+  priority?: "Emergency" | "Standard";
+  photoName?: string;
+  rating?: number; // resident rating 1–5 after completion
 }
 
 export function platformFee(booking: Pick<Booking, "baseFare">): number {
@@ -145,7 +149,7 @@ export function seedBookings(): Booking[] {
     {
       id: "b5", passCode: "BF-2400", societyJob: false, flat: "Flat 910, Tower B", residentName: "Rahul Mehta",
       category: "Electrical", issue: "Bedroom fan switch sparking, needs urgent check", slotLabel: "Today · 12–2 window",
-      workerId: "w3", baseFare: 699, materialCost: 180, status: "Awaiting confirmation", createdLabel: "Today 10:12 AM",
+      workerId: "w3", baseFare: 699, materialCost: 180, status: "Awaiting confirmation", createdLabel: "Today 10:12 AM", priority: "Emergency",
     },
   ];
 }
