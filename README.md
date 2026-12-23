@@ -5,6 +5,11 @@ Not another billing app — an intelligence layer over the billing software a sh
 
 Brand & UI colours: **Spec v3.0 "Imperial" (FINAL)** in [`docs/BRAND.md`](docs/BRAND.md) — Royal Porcelain `#FFFEFC` · Imperial Ivory `#F5F1E9` · Platinum `#D8D9D6` · Royal Champagne `#C7AC7B` · Obsidian `#171817`; Bodoni Moda / Cormorant Garamond / Manrope. Logo recoloured into Imperial v3: [`Logo/IMPERIAL_V3/`](Logo/IMPERIAL_V3/).
 
+## 🌐 Live links (GitHub Pages, deployed 23 Dec 2026)
+- **BharatFlow Societies:** https://manoj5415.github.io/BharatFlow-Societies/
+- **BharatFlow Retail:** https://manoj5415.github.io/BharatFlow-Societies/retail/
+- Repo: https://github.com/Manoj5415/BharatFlow-Societies (site served from `gh-pages` branch; Actions workflow file held locally pending `workflow` token scope — see `.github/workflows/deploy-pages.yml` on disk)
+
 ## Status (23 Dec 2026): working prototypes, validation phase
 - ✅ **BharatFlow Societies (current spearhead)** — `societies/` Vite/React/TS app, live at `http://localhost:5183`: Imperial luxury website + 4-role portal (Resident booking → Guard pass verification → Worker job/payout → Admin settlement incl. common-area tickets). Tests 7/7, build clean. Next: one real premium-society pilot (see `docs/SOCIETY_SERVICES.md`, brief for other agents in `docs/AGENT_BRIEF_SOCIETIES.md`).
 - ✅ Retail website (landing, problem, features, test pricing) + shop-app demo in one Vite/React/TS codebase, mobile-first, installable-PWA manifest (paused as vertical #2 — see `docs/REAL_CASE.md`)
