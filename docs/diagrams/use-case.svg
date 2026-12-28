@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="800" viewBox="0 0 1240 800"><rect width="100%" height="100%" fill="#fffefc"/><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#30312f"/></marker><marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9e8051"/></marker></defs><text x="30" y="36" font-family="Manrope,Segoe UI,sans-serif" font-size="19" font-weight="800" fill="#171817">BharatFlow Societies — Use Case Diagram</text><line x1="30" y1="48" x2="1210" y2="48" stroke="#c7ac7b" stroke-width="2"/><rect x="320" y="70" width="600" height="660" rx="18" fill="none" stroke="#171817" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="620" y="98" font-family="Manrope,'Segoe UI',sans-serif" font-size="14" font-weight="800" fill="#171817" text-anchor="middle">BHARATFLOW SOCIETIES SYSTEM</text>
+<ellipse cx="620" cy="160" rx="185" ry="34" fill="#fffefc" stroke="#c7ac7b" stroke-width="1.8"/>
+<text x="620" y="165" font-family="Manrope,'Segoe UI',sans-serif" font-size="15" font-weight="700" fill="#30312f" text-anchor="middle">Book a service</text>
+<ellipse cx="620" cy="240" rx="185" ry="34" fill="#fffefc" stroke="#c7ac7b" stroke-width="1.8"/>
+<text x="620" y="245" font-family="Manrope,'Segoe UI',sans-serif" font-size="15" font-weight="700" fill="#30312f" text-anchor="middle">Confirm &amp; rate job</text>
+<ellipse cx="620" cy="320" rx="185" ry="34" fill="#fffefc" stroke="#c7ac7b" stroke-width="1.8"/>
+<text x="620" y="325" font-family="Manrope,'Segoe UI',sans-serif" font-size="15" font-weight="700" fill="#30312f" text-anchor="middle">Verify gate pass · log entry/exit</text>
+<ellipse cx="620" cy="400" rx="185" ry="34" fill="#fffefc" stroke="#c7ac7b" stroke-width="1.8"/>
+<text x="620" y="405" font-family="Manrope,'Segoe UI',sans-serif" font-size="15" font-weight="700" fill="#30312f" text-anchor="middle">Start &amp; complete job</text>
+<ellipse cx="620" cy="480" rx="185" ry="34" fill="#fffefc" stroke="#c7ac7b" stroke-width="1.8"/>
+<text x="620" y="485" font-family="Manrope,'Segoe UI',sans-serif" font-size="15" font-weight="700" fill="#30312f" text-anchor="middle">View earnings &amp; weekly payout</text>
+<ellipse cx="620" cy="560" rx="185" ry="34" fill="#fffefc" stroke="#c7ac7b" stroke-width="1.8"/>
+<text x="620" y="565" font-family="Manrope,'Segoe UI',sans-serif" font-size="15" font-weight="700" fill="#30312f" text-anchor="middle">Raise common-area ticket</text>
+<ellipse cx="620" cy="640" rx="185" ry="34" fill="#fffefc" stroke="#c7ac7b" stroke-width="1.8"/>
+<text x="620" y="645" font-family="Manrope,'Segoe UI',sans-serif" font-size="15" font-weight="700" fill="#30312f" text-anchor="middle">Monitor board &amp; monthly settlement</text>
+<circle cx="170" cy="170" r="13" fill="none" stroke="#30312f" stroke-width="2.4"/>
+<line x1="170" y1="183" x2="170" y2="214" stroke="#30312f" stroke-width="2.4"/>
+<line x1="153" y1="194" x2="187" y2="194" stroke="#30312f" stroke-width="2.4"/>
+<line x1="170" y1="214" x2="156" y2="236" stroke="#30312f" stroke-width="2.4"/>
+<line x1="170" y1="214" x2="184" y2="236" stroke="#30312f" stroke-width="2.4"/>
+<text x="170" y="256" font-family="Manrope,'Segoe UI',sans-serif" font-size="14" font-weight="700" fill="#171817" text-anchor="middle">Resident</text>
+<text x="170" y="274" font-family="Manrope,'Segoe UI',sans-serif" font-size="11" font-weight="400" fill="#5c584f" text-anchor="middle">flat-verified</text>
+<circle cx="150" cy="330" r="13" fill="none" stroke="#30312f" stroke-width="2.4"/>
+<line x1="150" y1="343" x2="150" y2="374" stroke="#30312f" stroke-width="2.4"/>
+<line x1="133" y1="354" x2="167" y2="354" stroke="#30312f" stroke-width="2.4"/>
+<line x1="150" y1="374" x2="136" y2="396" stroke="#30312f" stroke-width="2.4"/>
+<line x1="150" y1="374" x2="164" y2="396" stroke="#30312f" stroke-width="2.4"/>
+<text x="150" y="416" font-family="Manrope,'Segoe UI',sans-serif" font-size="14" font-weight="700" fill="#171817" text-anchor="middle">Guard</text>
+<text x="150" y="434" font-family="Manrope,'Segoe UI',sans-serif" font-size="11" font-weight="400" fill="#5c584f" text-anchor="middle">gate desk</text>
+<circle cx="1040" cy="400" r="13" fill="none" stroke="#30312f" stroke-width="2.4"/>
+<line x1="1040" y1="413" x2="1040" y2="444" stroke="#30312f" stroke-width="2.4"/>
+<line x1="1023" y1="424" x2="1057" y2="424" stroke="#30312f" stroke-width="2.4"/>
+<line x1="1040" y1="444" x2="1026" y2="466" stroke="#30312f" stroke-width="2.4"/>
+<line x1="1040" y1="444" x2="1054" y2="466" stroke="#30312f" stroke-width="2.4"/>
+<text x="1040" y="486" font-family="Manrope,'Segoe UI',sans-serif" font-size="14" font-weight="700" fill="#171817" text-anchor="middle">Worker</text>
+<text x="1040" y="504" font-family="Manrope,'Segoe UI',sans-serif" font-size="11" font-weight="400" fill="#5c584f" text-anchor="middle">society-approved</text>
+<circle cx="1050" cy="590" r="13" fill="none" stroke="#30312f" stroke-width="2.4"/>
+<line x1="1050" y1="603" x2="1050" y2="634" stroke="#30312f" stroke-width="2.4"/>
+<line x1="1033" y1="614" x2="1067" y2="614" stroke="#30312f" stroke-width="2.4"/>
+<line x1="1050" y1="634" x2="1036" y2="656" stroke="#30312f" stroke-width="2.4"/>
+<line x1="1050" y1="634" x2="1064" y2="656" stroke="#30312f" stroke-width="2.4"/>
+<text x="1050" y="676" font-family="Manrope,'Segoe UI',sans-serif" font-size="14" font-weight="700" fill="#171817" text-anchor="middle">Society Admin</text>
+<text x="1050" y="694" font-family="Manrope,'Segoe UI',sans-serif" font-size="11" font-weight="400" fill="#5c584f" text-anchor="middle">RWA / facility mgr</text>
+<line x1="210" y1="200" x2="440" y2="160" stroke="#30312f" stroke-width="1.8" marker-end="url(#arr)"/>
+<line x1="205" y1="225" x2="440" y2="240" stroke="#30312f" stroke-width="1.8" marker-end="url(#arr)"/>
+<line x1="230" y1="330" x2="440" y2="320" stroke="#30312f" stroke-width="1.8" marker-end="url(#arr)"/>
+<line x1="870" y1="400" x2="805" y2="400" stroke="#30312f" stroke-width="1.8" marker-end="url(#arr)"/>
+<line x1="870" y1="430" x2="805" y2="480" stroke="#30312f" stroke-width="1.8" marker-end="url(#arr)"/>
+<line x1="880" y1="590" x2="805" y2="560" stroke="#30312f" stroke-width="1.8" marker-end="url(#arr)"/>
+<line x1="880" y1="620" x2="805" y2="640" stroke="#30312f" stroke-width="1.8" marker-end="url(#arr)"/>
+<text x="620" y="775" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="#5c584f" text-anchor="middle">Payments: UPI / bank  (pay per job · weekly worker payout · monthly society invoice)</text>
+<line x1="620" y1="712" x2="620" y2="745" stroke="#9e8051" stroke-width="1.8" stroke-dasharray="6 5"/></svg>

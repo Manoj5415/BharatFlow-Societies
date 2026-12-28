@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="660" viewBox="0 0 1240 660"><rect width="100%" height="100%" fill="#fffefc"/><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#30312f"/></marker><marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9e8051"/></marker></defs><text x="30" y="36" font-family="Manrope,Segoe UI,sans-serif" font-size="19" font-weight="800" fill="#171817">BharatFlow Societies — System Architecture</text><line x1="30" y1="48" x2="1210" y2="48" stroke="#c7ac7b" stroke-width="2"/><circle cx="90" cy="150" r="13" fill="none" stroke="#30312f" stroke-width="2.4"/>
+<line x1="90" y1="163" x2="90" y2="194" stroke="#30312f" stroke-width="2.4"/>
+<line x1="73" y1="174" x2="107" y2="174" stroke="#30312f" stroke-width="2.4"/>
+<line x1="90" y1="194" x2="76" y2="216" stroke="#30312f" stroke-width="2.4"/>
+<line x1="90" y1="194" x2="104" y2="216" stroke="#30312f" stroke-width="2.4"/>
+<text x="90" y="236" font-family="Manrope,'Segoe UI',sans-serif" font-size="14" font-weight="700" fill="#171817" text-anchor="middle">Resident</text>
+<text x="90" y="254" font-family="Manrope,'Segoe UI',sans-serif" font-size="11" font-weight="400" fill="#5c584f" text-anchor="middle">phone · PWA</text>
+<circle cx="90" cy="330" r="13" fill="none" stroke="#30312f" stroke-width="2.4"/>
+<line x1="90" y1="343" x2="90" y2="374" stroke="#30312f" stroke-width="2.4"/>
+<line x1="73" y1="354" x2="107" y2="354" stroke="#30312f" stroke-width="2.4"/>
+<line x1="90" y1="374" x2="76" y2="396" stroke="#30312f" stroke-width="2.4"/>
+<line x1="90" y1="374" x2="104" y2="396" stroke="#30312f" stroke-width="2.4"/>
+<text x="90" y="416" font-family="Manrope,'Segoe UI',sans-serif" font-size="14" font-weight="700" fill="#171817" text-anchor="middle">Guard</text>
+<text x="90" y="434" font-family="Manrope,'Segoe UI',sans-serif" font-size="11" font-weight="400" fill="#5c584f" text-anchor="middle">gate · phone/tablet</text>
+<circle cx="90" cy="500" r="13" fill="none" stroke="#30312f" stroke-width="2.4"/>
+<line x1="90" y1="513" x2="90" y2="544" stroke="#30312f" stroke-width="2.4"/>
+<line x1="73" y1="524" x2="107" y2="524" stroke="#30312f" stroke-width="2.4"/>
+<line x1="90" y1="544" x2="76" y2="566" stroke="#30312f" stroke-width="2.4"/>
+<line x1="90" y1="544" x2="104" y2="566" stroke="#30312f" stroke-width="2.4"/>
+<text x="90" y="586" font-family="Manrope,'Segoe UI',sans-serif" font-size="14" font-weight="700" fill="#171817" text-anchor="middle">Worker</text>
+<text x="90" y="604" font-family="Manrope,'Segoe UI',sans-serif" font-size="11" font-weight="400" fill="#5c584f" text-anchor="middle">phone · PWA</text>
+<rect x="390" y="170" width="440" height="260" rx="12" fill="#fffefc" stroke="#c7ac7b" stroke-width="1.6"/>
+<text x="610.0" y="197" font-family="Manrope,'Segoe UI',sans-serif" font-size="15" font-weight="700" fill="#171817" text-anchor="middle">BHARATFLOW SOCIETIES — FRONTEND (current prototype)</text>
+<text x="610.0" y="222" font-family="Manrope,'Segoe UI',sans-serif" font-size="12" font-weight="400" fill="#5c584f" text-anchor="middle">React + Vite + TypeScript · installable PWA</text>
+<text x="610.0" y="241" font-family="Manrope,'Segoe UI',sans-serif" font-size="12" font-weight="400" fill="#5c584f" text-anchor="middle">Website (laptop): Imperial editorial pages</text>
+<text x="610.0" y="260" font-family="Manrope,'Segoe UI',sans-serif" font-size="12" font-weight="400" fill="#5c584f" text-anchor="middle">Portal (phone-first): Resident · Guard · Worker · Admin</text>
+<text x="610.0" y="279" font-family="Manrope,'Segoe UI',sans-serif" font-size="12" font-weight="400" fill="#5c584f" text-anchor="middle">Job lifecycle state machine + fare/commission engine</text>
+<text x="610.0" y="298" font-family="Manrope,'Segoe UI',sans-serif" font-size="12" font-weight="400" fill="#5c584f" text-anchor="middle">Local persistence: browser localStorage (demo mode)</text>
+<rect x="930" y="80" width="270" height="120" rx="12" fill="#fffefc" stroke="#9e8051" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="1065.0" y="107" font-family="Manrope,'Segoe UI',sans-serif" font-size="15" font-weight="700" fill="#171817" text-anchor="middle">API LAYER — phase 2</text>
+<text x="1065.0" y="132" font-family="Manrope,'Segoe UI',sans-serif" font-size="12" font-weight="400" fill="#5c584f" text-anchor="middle">FastAPI or Workers</text>
+<text x="1065.0" y="151" font-family="Manrope,'Segoe UI',sans-serif" font-size="12" font-weight="400" fill="#5c584f" text-anchor="middle">society_id tenancy on every record</text>
+<text x="1065.0" y="170" font-family="Manrope,'Segoe UI',sans-serif" font-size="12" font-weight="400" fill="#5c584f" text-anchor="middle">flat-verified resident login</text>
+<rect x="930" y="230" width="270" height="110" rx="12" fill="#fffefc" stroke="#9e8051" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="1065.0" y="257" font-family="Manrope,'Segoe UI',sans-serif" font-size="15" font-weight="700" fill="#171817" text-anchor="middle">DATABASE — phase 2</text>
+<text x="1065.0" y="282" font-family="Manrope,'Segoe UI',sans-serif" font-size="12" font-weight="400" fill="#5c584f" text-anchor="middle">PostgreSQL / SQLite</text>
+<text x="1065.0" y="301" font-family="Manrope,'Segoe UI',sans-serif" font-size="12" font-weight="400" fill="#5c584f" text-anchor="middle">Society · Flat · Worker · Booking</text>
+<text x="1065.0" y="320" font-family="Manrope,'Segoe UI',sans-serif" font-size="12" font-weight="400" fill="#5c584f" text-anchor="middle">Settlement · Audit logs</text>
+<rect x="930" y="370" width="270" height="110" rx="12" fill="#fffefc" stroke="#9e8051" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="1065.0" y="397" font-family="Manrope,'Segoe UI',sans-serif" font-size="15" font-weight="700" fill="#171817" text-anchor="middle">EXTERNAL SERVICES — phase 2</text>
+<text x="1065.0" y="422" font-family="Manrope,'Segoe UI',sans-serif" font-size="12" font-weight="400" fill="#5c584f" text-anchor="middle">Payments: Razorpay / UPI</text>
+<text x="1065.0" y="441" font-family="Manrope,'Segoe UI',sans-serif" font-size="12" font-weight="400" fill="#5c584f" text-anchor="middle">Notifications: WhatsApp · SMS</text>
+<text x="1065.0" y="460" font-family="Manrope,'Segoe UI',sans-serif" font-size="12" font-weight="400" fill="#5c584f" text-anchor="middle">QR scan: device camera</text>
+<line x1="250" y1="215" x2="385" y2="255" stroke="#30312f" stroke-width="1.8" marker-end="url(#arr)"/>
+<line x1="250" y1="395" x2="385" y2="320" stroke="#30312f" stroke-width="1.8" marker-end="url(#arr)"/>
+<line x1="250" y1="555" x2="385" y2="385" stroke="#30312f" stroke-width="1.8" marker-end="url(#arr)"/>
+<line x1="830" y1="250" x2="925" y2="170" stroke="#9e8051" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+<line x1="1065" y1="200" x2="1065" y2="225" stroke="#9e8051" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+<line x1="830" y1="330" x2="925" y2="290" stroke="#9e8051" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+<line x1="830" y1="410" x2="925" y2="420" stroke="#9e8051" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+<text x="610" y="300" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="#5c584f" text-anchor="middle">solid = built today  ·  dashed = advanced phase (backend, payments, notifications)</text>
+<rect x="390" y="500" width="440" height="90" rx="12" fill="#f5f1e9" stroke="#d8d9d6" stroke-width="1.6"/>
+<text x="610.0" y="527" font-family="Manrope,'Segoe UI',sans-serif" font-size="15" font-weight="700" fill="#171817" text-anchor="middle">DEPLOYMENT TODAY</text>
+<text x="610.0" y="552" font-family="Manrope,'Segoe UI',sans-serif" font-size="12" font-weight="400" fill="#5c584f" text-anchor="middle">GitHub Pages (gh-pages branch)</text>
+<text x="610.0" y="571" font-family="Manrope,'Segoe UI',sans-serif" font-size="12" font-weight="400" fill="#5c584f" text-anchor="middle">Societies at root · Retail at /retail/</text>
+<line x1="610" y1="430" x2="610" y2="495" stroke="#9e8051" stroke-width="1.8" marker-end="url(#arr)"/></svg>

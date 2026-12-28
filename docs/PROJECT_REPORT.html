@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BharatFlow Societies — Project Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 15mm 14mm 16mm 14mm; }
+  * { box-sizing: border-box; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  body { margin: 0; font-family: Manrope, "Segoe UI", system-ui, sans-serif; color: #30312f; background: #fffefc; font-size: 10.5pt; line-height: 1.5; }
+  .cover { background: #171817; color: #f5f1e9; padding: 30px 34px 26px; border-bottom: 3px solid #c7ac7b; }
+  .cover-top { display: flex; align-items: center; gap: 16px; }
+  .cover-top img { width: 64px; height: 64px; object-fit: cover; border-radius: 12px; border: 1px solid rgba(199,172,123,.55); background:#171817; }
+  .wordmark { font-family: "Bodoni Moda", Georgia, serif; font-size: 26pt; font-weight: 500; color: #f5f1e9; line-height: 1; }
+  .wordmark em { color: #e5d7b9; font-style: italic; }
+  .brand-sub { font-size: 8pt; letter-spacing: .34em; font-weight: 700; color: #c7ac7b; margin-top: 4px; }
+  .cover h1 { font-family: "Bodoni Moda", Georgia, serif; font-weight: 500; font-size: 30pt; line-height: 1.12; margin: 26px 0 10px; }
+  .cover h1 em { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; color: #e5d7b9; }
+  .cover .sub { color: #cfc9ba; font-size: 11pt; max-width: 640px; margin: 0; }
+  .cover-meta { margin-top: 20px; font-size: 8.5pt; letter-spacing: .14em; text-transform: uppercase; color: #a79b8a; }
+  .cover-meta strong { color: #e5d7b9; }
+  .docmeta { width: 100%; border-collapse: collapse; margin: 18px 0 4px; font-size: 9.5pt; }
+  .docmeta td { border: 1px solid #d8d9d6; padding: 8px 11px; }
+  .docmeta td:first-child { font-weight: 700; color: #171817; width: 24%; background: #f5f1e9; }
+  h2 { font-family: "Bodoni Moda", Georgia, serif; font-weight: 500; font-size: 20pt; margin: 26px 0 6px; color: #171817; page-break-after: avoid; }
+  h2 .no { color: #9e8051; }
+  h3 { font-size: 12pt; margin: 18px 0 6px; color: #171817; }
+  .rule { width: 64px; height: 2px; background: linear-gradient(90deg,#9e8051,#e5d7b9); margin: 10px 0 16px; }
+  p { margin: 6px 0; }
+  .lede { color: #5c584f; max-width: 680px; }
+  table.data { width: 100%; border-collapse: collapse; font-size: 9.3pt; margin: 8px 0 4px; }
+  table.data th { text-align: left; font-size: 7.8pt; letter-spacing: .13em; text-transform: uppercase; color: #9e8051; border-bottom: 2px solid #c7ac7b; padding: 8px 9px; }
+  table.data td { border-bottom: 1px solid #d8d9d6; padding: 8px 9px; vertical-align: top; }
+  tr { page-break-inside: avoid; }
+  figure { margin: 14px 0; page-break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid #d8d9d6; border-radius: 10px; }
+  figure img.mobile { width: 52%; margin: 0 auto; display: block; }
+  figcaption { font-size: 8.8pt; color: #77736a; margin-top: 6px; text-align: center; }
+  figcaption strong { color: #30312f; }
+  .cols { display: flex; gap: 16px; }
+  .box { flex: 1; border: 1px solid #d8d9d6; border-top: 2px solid #c7ac7b; background: #fffefc; border-radius: 10px; padding: 15px 17px; page-break-inside: avoid; }
+  .box.dark { background: #171817; color: #f5f1e9; border-color: rgba(199,172,123,.4); }
+  .box h3 { margin: 0 0 8px; font-family: "Bodoni Moda", Georgia, serif; font-weight: 500; font-size: 13.5pt; }
+  .box.dark h3 { color: #e5d7b9; }
+  .box ul, .box ol { margin: 0; padding-left: 17px; }
+  .box li { margin: 4px 0; }
+  .calc { background: #fbf6ea; border: 1px solid #e5d7b9; border-left: 3px solid #c7ac7b; padding: 13px 17px; border-radius: 0 10px 10px 0; margin: 12px 0; page-break-inside: avoid; }
+  .calc strong { color: #171817; }
+  .serif-line { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 14.5pt; color: #9e8051; }
+  .closing { background: #171817; color: #f5f1e9; padding: 24px 30px; margin-top: 24px; border-top: 3px solid #c7ac7b; page-break-inside: avoid; }
+  .closing h2 { color: #f5f1e9; margin-top: 0; }
+  .closing p { color: #cfc9ba; }
+  .footer { margin-top: 18px; font-size: 8pt; color: #77736a; display: flex; justify-content: space-between; border-top: 1px solid #d8d9d6; padding-top: 10px; }
+  a { color: #9e8051; text-decoration: none; }
+  .pb { page-break-before: always; }
+  code { font-family: Consolas, monospace; font-size: 8.8pt; background: #f5f1e9; padding: 1px 5px; border-radius: 5px; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-top">
+    <img src="../Logo/IMPERIAL_V3/BRAND_MARK_IMPERIAL.png" alt="BharatFlow logo">
+    <div>
+      <div class="wordmark">Bharat<em>Flow</em></div>
+      <div class="brand-sub">SOCIETIES</div>
+    </div>
+  </div>
+  <h1>Project Report.<br><em>Verified services inside gated communities.</em></h1>
+  <p class="sub">A working phone-first application and laptop website: residents book society-approved workers at fixed fares, guards verify entry digitally, workers are paid weekly, and the society settles cleanly every month.</p>
+  <p class="cover-meta">Prototype v0.2 · 23 December 2026 · <strong>manoj5415.github.io/BharatFlow-Societies</strong></p>
+</header>
+
+<table class="docmeta">
+  <tr><td>Product</td><td>BharatFlow Societies (master brand: BharatFlow) — premium gated-community services</td></tr>
+  <tr><td>Live demo</td><td>https://manoj5415.github.io/BharatFlow-Societies/ (Retail vertical at /retail/)</td></tr>
+  <tr><td>Repository</td><td>https://github.com/Manoj5415/BharatFlow-Societies</td></tr>
+  <tr><td>Status</td><td>Working prototype, live. Pre-pilot: sample data is invented and labelled; one real premium-society pilot is the next milestone.</td></tr>
+</table>
+
+<h2><span class="no">01</span> &nbsp;Executive summary</h2>
+<div class="rule"></div>
+<p class="lede">Premium high-rises run everyday services on phone calls, paper guard registers, visiting cards and cash bargaining. BharatFlow Societies replaces that with a closed ecosystem: the society approves a verified worker pool and a fixed rate card; residents book inside it; guards verify a digital pass at the gate; completion is OTP-confirmed and rated; workers are paid weekly; the society receives one monthly statement.</p>
+<p>Today's release proves the complete lifecycle and money flows in one shared job board across four roles — Resident, Guard, Worker, Society Admin — as a luxury Imperial-brand website (laptop) and installable phone app (PWA). Backend accounts, camera QR scanning and real payments are specified as the Phase-2 build (§08).</p>
+
+<h2><span class="no">02</span> &nbsp;Problems it solves</h2>
+<div class="rule"></div>
+<table class="data">
+  <thead><tr><th style="width:17%">Who</th><th style="width:33%">Problem today</th><th style="width:50%">BharatFlow Societies solution</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Resident</strong></td><td>Trusted worker hard to find; price unknown; bargaining at the door</td><td>Society-approved verified pool; <strong>fixed fare quoted before booking</strong>; materials at MRP + disclosed markup</td></tr>
+    <tr><td><strong>Facility desk / RWA</strong></td><td>Complaint calls, forgotten follow-ups, disputed common-area bills</td><td>Live job board + facility tickets; <strong>one monthly settlement statement</strong></td></tr>
+    <tr><td><strong>Guard</strong></td><td>Paper register; unverified strangers reach flats</td><td>Per-booking pass code; guard verifies worker/flat/window, entry &amp; exit logged</td></tr>
+    <tr><td><strong>Worker</strong></td><td>Word-of-mouth income, late cash, no reputation record</td><td>Steady society jobs, respectable digital entry, <strong>weekly Friday payout</strong>, portable ratings</td></tr>
+    <tr><td><strong>Everyone</strong></td><td>Poor work with no proof; money leakage with no trail</td><td>OTP-confirmed completion, photo bills, ratings, transparent fees — every rupee tied to a job</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="no">03</span> &nbsp;Use cases &amp; actors</h2>
+<div class="rule"></div>
+<figure><img src="diagrams/use-case.svg" alt="Use case diagram"><figcaption><strong>Figure 1 — Use case diagram.</strong> Four human actors, one system boundary; payments flow via UPI/bank per job, weekly to workers, monthly from the society.</figcaption></figure>
+<table class="data">
+  <thead><tr><th style="width:14%">ID</th><th style="width:30%">Use case</th><th style="width:18%">Actor</th><th>Outcome</th></tr></thead>
+  <tbody>
+    <tr><td>UC-01</td><td>Book a service</td><td>Resident</td><td>Worker assigned by trade, fixed fare locked, gate pass issued</td></tr>
+    <tr><td>UC-02</td><td>Confirm &amp; rate job</td><td>Resident</td><td>OTP confirmation settles the job; ★ rating recorded</td></tr>
+    <tr><td>UC-03</td><td>Verify gate pass</td><td>Guard</td><td>Check-in / exit logged against flat + window</td></tr>
+    <tr><td>UC-04/05</td><td>Execute job · view earnings</td><td>Worker</td><td>Materials recorded; payout = materials + fare − 12% labour fee</td></tr>
+    <tr><td>UC-06/07</td><td>Facility ticket · monitor &amp; settle</td><td>Admin</td><td>Common-area work on monthly invoice; live board + settlement totals</td></tr>
+  </tbody>
+</table>
+
+<h2 class="pb"><span class="no">04</span> &nbsp;How a job actually flows</h2>
+<div class="rule"></div>
+<figure><img src="diagrams/sequence.svg" alt="Sequence diagram"><figcaption><strong>Figure 2 — Booking lifecycle sequence.</strong> Every step updates the same board all four roles watch.</figcaption></figure>
+<div class="calc">
+  <strong>Worked settlement (live demo data, pass BF-2398):</strong> base fare ₹899 + materials ₹650 = <strong>₹1,549 total</strong> · platform fee 12% × ₹899 = <strong>₹108</strong> · worker payout ₹650 + ₹899 − ₹108 = <strong>₹1,441</strong>. Commission never touches materials — the rule that keeps good workers in the pool.
+</div>
+
+<h2><span class="no">05</span> &nbsp;Domain model (classes)</h2>
+<div class="rule"></div>
+<figure><img src="diagrams/class.svg" alt="Class diagram"><figcaption><strong>Figure 3 — Domain class model.</strong> Society is the tenancy boundary; Booking is the central aggregate (status lifecycle: Requested → Assigned → Checked-in → In progress → Awaiting confirmation → Completed, plus Cancelled).</figcaption></figure>
+
+<h2><span class="no">06</span> &nbsp;Architecture &amp; deployment</h2>
+<div class="rule"></div>
+<figure><img src="diagrams/architecture.svg" alt="Architecture diagram"><figcaption><strong>Figure 4 — System architecture.</strong> Solid = built today (PWA frontend, local persistence, GitHub Pages). Dashed = Phase-2 backend: API with society tenancy, database, Razorpay/UPI, WhatsApp/SMS, camera QR.</figcaption></figure>
+<p><strong>Stack today:</strong> React + Vite + TypeScript, pure tested logic layer (<code>src/lib/bookings.ts</code>), PWA service worker (network-first pages, cached assets), GitHub Pages. <strong>Prototype honesty:</strong> state lives in one browser's localStorage and the four roles are simulated on one device — cross-device sync arrives with the Phase-2 API, underneath the same UI and formulas.</p>
+
+<h2 class="pb"><span class="no">07</span> &nbsp;The product — real snapshots</h2>
+<div class="rule"></div>
+<figure><img src="report-assets/desktop-home.png" alt="Desktop website hero"><figcaption><strong>Figure 5 — Laptop website:</strong> Imperial editorial hero (Bodoni serif, champagne inlay) with the live job-board preview computed from portal state.</figcaption></figure>
+<figure><img src="report-assets/desktop-services.png" alt="Services with fixed fares"><figcaption><strong>Figure 6 — Services &amp; fixed society fares:</strong> six bookable trades, fare and typical time on every card. Daily maids arrive in phase two.</figcaption></figure>
+<figure><img src="report-assets/desktop-admin.png" alt="Admin settlement"><figcaption><strong>Figure 7 — Society admin (laptop):</strong> KPIs, common-area ticket, monthly settlement — resident collections vs society payable, worker payouts, platform commission.</figcaption></figure>
+<figure><img class="mobile" src="report-assets/mobile-home.png" alt="Mobile home"><figcaption><strong>Figure 8 — Phone home:</strong> condensed hero, concierge promises, live preview.</figcaption></figure>
+<figure><img class="mobile" src="report-assets/mobile-resident-book.png" alt="Mobile resident booking"><figcaption><strong>Figure 9 — Phone resident booking:</strong> service chips with fixed fares, sticky obsidian fare bar (Confirm booking always in thumb reach), bottom tab bar.</figcaption></figure>
+<figure><img class="mobile" src="report-assets/mobile-guard.png" alt="Mobile guard verification"><figcaption><strong>Figure 10 — Phone guard desk:</strong> large pass-code entry, expected-workers filter, bottom tabs. No register, no queue.</figcaption></figure>
+
+<h2><span class="no">08</span> &nbsp;Testing, performance &amp; honesty</h2>
+<div class="rule"></div>
+<table class="data">
+  <thead><tr><th style="width:28%">Check</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>Unit tests (Vitest)</td><td><strong>7/7 pass</strong> — rate card, commission-on-labour-only, payout identity, verified-only assignment, pass-code monotonicity, seed integrity</td></tr>
+    <tr><td>Production build</td><td>Clean — JS ≈260 KB (79 KB gzip), CSS ≈26 KB (6 KB gzip); both apps build for live subpaths</td></tr>
+    <tr><td>Live verification</td><td>HTTP 200 for site, /retail/, logo and sw.js; Pages status <em>built</em></td></tr>
+    <tr><td>Visual QA</td><td>Screenshots reviewed desktop + phone; a 390 px overflow (topbar/eyebrow) was found, fixed and re-verified</td></tr>
+    <tr><td>Known prototype limits</td><td>Single-device localStorage (no cross-phone sync yet); demo OTP is deterministic (not secure); pass codes are sequential (production needs signed, expiring QR tokens); no real payments/auth until Phase 2</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="no">09</span> &nbsp;What gets added next</h2>
+<div class="rule"></div>
+<div class="cols">
+  <div class="box">
+    <h3>P0 — Pilot readiness</h3>
+    <ul>
+      <li>Backend + database with society tenancy</li>
+      <li>Flat-verified resident login (society invite)</li>
+      <li>Worker onboarding records &amp; approvals</li>
+      <li>Server OTP + signed expiring QR passes</li>
+      <li>Photo uploads; Razorpay/UPI + weekly payouts</li>
+      <li>WhatsApp/SMS job notifications; audit log</li>
+    </ul>
+  </div>
+  <div class="box dark">
+    <h3>P1/P2 — Depth &amp; scale</h3>
+    <ul>
+      <li>Camera QR scanning at the gate (offline-tolerant)</li>
+      <li>Emergency SLA · warranty re-visits · AMC schedules</li>
+      <li>Committee monthly PDF report; Telugu toggle</li>
+      <li>Multi-society dashboard for facility companies</li>
+      <li>Maid attendance (phase 2) · insurance partners</li>
+    </ul>
+  </div>
+</div>
+
+<div class="closing">
+  <h2>One society. Thirty days. Measured proof.</h2>
+  <p>Next milestone is not more code — it is <strong>one real premium society</strong>: signed rate card, 8–12 verified workers, manual concierge behind the app, judged on bookings/week, gate time saved, no-show rate, resident rating and Friday payout timeliness. If the pilot misses its targets, the society owes nothing.</p>
+  <p class="serif-line">Premium streets begin at the gate.</p>
+</div>
+
+<div class="footer">
+  <span>BharatFlow Societies · Project Report v0.2 · Imperial Brand Spec v3.0</span>
+  <span>manoj5415.github.io/BharatFlow-Societies</span>
+</div>
+
+</body>
+</html>

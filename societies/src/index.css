@@ -510,6 +510,25 @@ details.faq p { color: var(--warm-muted-text); margin: 10px 0 4px; max-width: 72
   .split-grid { grid-template-columns: 1fr; }
 }
 
+/* ============ Captured-QA mobile containment (390px overflow fixes) ============ */
+@media (max-width: 860px) {
+  body { overflow-x: clip; }
+  .topbar { padding: 10px 12px; gap: 8px; }
+  .brand { gap: 8px; min-width: 0; }
+  .brand-mark { width: 32px; height: 32px; flex-shrink: 0; }
+  .brand .wordmark { font-size: 1rem; white-space: nowrap; }
+  .topbar .brand-sub { font-size: 0.55rem; letter-spacing: 0.24em; }
+  .topnav { gap: 6px; flex-shrink: 0; }
+  .topnav .btn-sm { padding: 8px 11px; font-size: 0.8rem; white-space: nowrap; }
+  .app-head { min-width: 0; }
+  .app-head > * { min-width: 0; }
+  .app-head .eyebrow { font-size: 0.62rem; letter-spacing: 0.1em; overflow-wrap: anywhere; }
+  .chip-card { min-width: 0; }
+  .chip-card strong { overflow-wrap: anywhere; }
+  .mobile-tab { min-width: 0; }
+  .quote-bar { margin-inline: 0; }
+}
+
 /* ============ PHONE-FIRST APP USABILITY (appended last) ============ */
 button, .tab, .btn { min-height: 44px; }
 section[id], .panel[id], main[id] { scroll-margin-top: 88px; }

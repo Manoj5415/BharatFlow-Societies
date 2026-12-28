@@ -36,8 +36,13 @@ function loadBookings(): LocalBooking[] {
 const SLOTS = ["Today · 10–12 window", "Today · 12–2 window", "Today · 4–6 window", "Tomorrow · 9–11 window", "Tomorrow · 4–6 window"];
 
 export default function App() {
-  const [view, setView] = useState<"site" | "portal">("site");
-  const [role, setRole] = useState<Role>("resident");
+  // Deep links (also used for report screenshots): ?view=portal&role=guard|worker|admin|resident
+  const params = new URLSearchParams(window.location.search);
+  const initialRole = params.get("role");
+  const [view, setView] = useState<"site" | "portal">(params.get("view") === "portal" ? "portal" : "site");
+  const [role, setRole] = useState<Role>(
+    initialRole === "guard" || initialRole === "worker" || initialRole === "admin" ? initialRole : "resident",
+  );
   const [bookings, setBookings] = useState<LocalBooking[]>(loadBookings);
   const [banner, setBanner] = useState("");
   const [bannerErr, setBannerErr] = useState("");

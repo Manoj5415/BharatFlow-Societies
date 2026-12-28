@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="800" viewBox="0 0 1240 800"><rect width="100%" height="100%" fill="#fffefc"/><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#30312f"/></marker><marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9e8051"/></marker></defs><text x="30" y="36" font-family="Manrope,Segoe UI,sans-serif" font-size="19" font-weight="800" fill="#171817">BharatFlow Societies — Domain Class Model</text><line x1="30" y1="48" x2="1210" y2="48" stroke="#c7ac7b" stroke-width="2"/><rect x="470" y="40" width="300" height="113" rx="10" fill="#fffefc" stroke="#d8d9d6" stroke-width="1.6"/>
+<rect x="470" y="40" width="300" height="36" rx="10" fill="#171817"/>
+<rect x="470" y="62" width="300" height="14" fill="#171817"/>
+<text x="620.0" y="64" font-family="Manrope,'Segoe UI',sans-serif" font-size="14" font-weight="700" fill="#f5f1e9" text-anchor="middle">Society</text>
+<text x="484" y="100" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="#30312f" text-anchor="start">societyId  PK</text>
+<text x="484" y="119" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="#30312f" text-anchor="start">name · city · tier</text>
+<text x="484" y="138" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="#30312f" text-anchor="start">premiumOnly  bool</text>
+<rect x="50" y="250" width="310" height="132" rx="10" fill="#fffefc" stroke="#d8d9d6" stroke-width="1.6"/>
+<rect x="50" y="250" width="310" height="36" rx="10" fill="#171817"/>
+<rect x="50" y="272" width="310" height="14" fill="#171817"/>
+<text x="205.0" y="274" font-family="Manrope,'Segoe UI',sans-serif" font-size="14" font-weight="700" fill="#f5f1e9" text-anchor="middle">Flat</text>
+<text x="64" y="310" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="#30312f" text-anchor="start">flatId  PK</text>
+<text x="64" y="329" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="#30312f" text-anchor="start">societyId  FK</text>
+<text x="64" y="348" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="#30312f" text-anchor="start">tower · unit</text>
+<text x="64" y="367" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="#30312f" text-anchor="start">ownerName</text>
+<rect x="50" y="490" width="310" height="132" rx="10" fill="#fffefc" stroke="#d8d9d6" stroke-width="1.6"/>
+<rect x="50" y="490" width="310" height="36" rx="10" fill="#171817"/>
+<rect x="50" y="512" width="310" height="14" fill="#171817"/>
+<text x="205.0" y="514" font-family="Manrope,'Segoe UI',sans-serif" font-size="14" font-weight="700" fill="#f5f1e9" text-anchor="middle">ResidentUser</text>
+<text x="64" y="550" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="#30312f" text-anchor="start">userId  PK</text>
+<text x="64" y="569" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="#30312f" text-anchor="start">flatId  FK</text>
+<text x="64" y="588" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="#30312f" text-anchor="start">name · phone · role</text>
+<text x="64" y="607" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="#30312f" text-anchor="start">verifiedViaInvite</text>
+<rect x="880" y="250" width="310" height="132" rx="10" fill="#fffefc" stroke="#d8d9d6" stroke-width="1.6"/>
+<rect x="880" y="250" width="310" height="36" rx="10" fill="#171817"/>
+<rect x="880" y="272" width="310" height="14" fill="#171817"/>
+<text x="1035.0" y="274" font-family="Manrope,'Segoe UI',sans-serif" font-size="14" font-weight="700" fill="#f5f1e9" text-anchor="middle">Worker</text>
+<text x="894" y="310" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="#30312f" text-anchor="start">workerId  PK</text>
+<text x="894" y="329" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="#30312f" text-anchor="start">name · trade · rating</text>
+<text x="894" y="348" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="#30312f" text-anchor="start">jobsDone · verified</text>
+<text x="894" y="367" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="#30312f" text-anchor="start">availability · payoutUpi</text>
+<rect x="880" y="480" width="310" height="132" rx="10" fill="#fffefc" stroke="#d8d9d6" stroke-width="1.6"/>
+<rect x="880" y="480" width="310" height="36" rx="10" fill="#171817"/>
+<rect x="880" y="502" width="310" height="14" fill="#171817"/>
+<text x="1035.0" y="504" font-family="Manrope,'Segoe UI',sans-serif" font-size="14" font-weight="700" fill="#f5f1e9" text-anchor="middle">RateCardItem</text>
+<text x="894" y="540" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="#30312f" text-anchor="start">societyId + category  PK</text>
+<text x="894" y="559" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="#30312f" text-anchor="start">baseFare (fixed)</text>
+<text x="894" y="578" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="#30312f" text-anchor="start">materialMarkupPct</text>
+<text x="894" y="597" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="#30312f" text-anchor="start">typicalTime</text>
+<rect x="465" y="310" width="310" height="189" rx="10" fill="#fffefc" stroke="#d8d9d6" stroke-width="1.6"/>
+<rect x="465" y="310" width="310" height="36" rx="10" fill="#171817"/>
+<rect x="465" y="332" width="310" height="14" fill="#171817"/>
+<text x="620.0" y="334" font-family="Manrope,'Segoe UI',sans-serif" font-size="14" font-weight="700" fill="#f5f1e9" text-anchor="middle">Booking</text>
+<text x="479" y="370" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="#30312f" text-anchor="start">bookingId  PK · passCode</text>
+<text x="479" y="389" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="#30312f" text-anchor="start">societyId · flatId  FK</text>
+<text x="479" y="408" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="#30312f" text-anchor="start">workerId  FK (nullable)</text>
+<text x="479" y="427" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="#30312f" text-anchor="start">category · issue · slot</text>
+<text x="479" y="446" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="#30312f" text-anchor="start">baseFare · materialCost</text>
+<text x="479" y="465" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="#30312f" text-anchor="start">status · priority · rating</text>
+<text x="479" y="484" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="#30312f" text-anchor="start">societyJob  bool</text>
+<rect x="465" y="640" width="310" height="151" rx="10" fill="#fffefc" stroke="#d8d9d6" stroke-width="1.6"/>
+<rect x="465" y="640" width="310" height="36" rx="10" fill="#171817"/>
+<rect x="465" y="662" width="310" height="14" fill="#171817"/>
+<text x="620.0" y="664" font-family="Manrope,'Segoe UI',sans-serif" font-size="14" font-weight="700" fill="#f5f1e9" text-anchor="middle">Settlement</text>
+<text x="479" y="700" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="#30312f" text-anchor="start">settlementId  PK</text>
+<text x="479" y="719" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="#30312f" text-anchor="start">societyId  FK</text>
+<text x="479" y="738" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="#30312f" text-anchor="start">period (month)</text>
+<text x="479" y="757" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="#30312f" text-anchor="start">residentTotal · societyTotal</text>
+<text x="479" y="776" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="#30312f" text-anchor="start">commissionTotal · payoutTotal</text>
+<line x1="620" y1="160" x2="620" y2="250" stroke="#30312f" stroke-width="1.8"/>
+<text x="632" y="210" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="700" fill="#30312f" text-anchor="middle">1 —— *  flats</text>
+<line x1="205" y1="410" x2="205" y2="485" stroke="#30312f" stroke-width="1.8"/>
+<text x="215" y="452" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="700" fill="#30312f" text-anchor="middle">1 —— *</text>
+<line x1="360" y1="360" x2="465" y2="400" stroke="#30312f" stroke-width="1.8"/>
+<text x="378" y="372" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="700" fill="#30312f" text-anchor="middle">1 —— *</text>
+<line x1="880" y1="360" x2="775" y2="400" stroke="#30312f" stroke-width="1.8"/>
+<text x="798" y="372" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="700" fill="#30312f" text-anchor="middle">1 —— *</text>
+<line x1="790" y1="120" x2="900" y2="245" stroke="#30312f" stroke-width="1.8"/>
+<text x="838" y="168" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="700" fill="#30312f" text-anchor="middle">approves rates</text>
+<line x1="620" y1="500" x2="620" y2="635" stroke="#9e8051" stroke-width="1.8" stroke-dasharray="6 5"/>
+<text x="632" y="575" font-family="Manrope,'Segoe UI',sans-serif" font-size="11.5" font-weight="700" fill="#9e8051" text-anchor="middle">summarised monthly</text></svg>
