@@ -115,6 +115,9 @@ p { line-height: 1.6; }
   font-size: 0.88rem;
 }
 .navlink.active, .navlink:hover { color: var(--royal-graphite); background: var(--silk-white); }
+.nav-user { display: flex; align-items: center; gap: 12px; }
+.user-name { color: var(--royal-graphite); font-weight: 700; font-size: 0.85rem; }
+.user-role { color: var(--warm-muted-text); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -374,8 +377,11 @@ tr.is-dead td { background: var(--warn-bg); }
 .hero-light .hero-sub { color: var(--warm-muted-text); }
 .hero-badge-light {
   display: inline-block; margin: 0 0 18px;
-  border: 1px solid rgba(158,128,81,0.65); background: var(--royal-porcelain);
-  color: var(--royal-graphite); border-radius: 999px;
+  padding: 7px 16px;
+  border: 1px solid rgba(158,128,81,0.65);
+  background: var(--royal-porcelain);
+  color: var(--royal-graphite);
+  border-radius: 999px;
   font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
 }
 .hero-light .btn-outline-gold {
@@ -506,4 +512,148 @@ tr.is-dead td { background: var(--warn-bg); }
 }
 @media (max-width: 860px) {
   .split-grid { grid-template-columns: 1fr; }
+}
+
+/* Captured-QA mobile containment (390px overflow fixes) */
+@media (max-width: 860px) {
+  body { overflow-x: clip; }
+  .topbar { padding: 10px 12px; gap: 8px; }
+  .brand { gap: 8px; min-width: 0; }
+  .brand-mark { width: 32px; height: 32px; flex-shrink: 0; }
+  .brand .wordmark { font-size: 1rem; white-space: nowrap; }
+  .topbar .brand-sub { font-size: 0.55rem; letter-spacing: 0.24em; }
+  .topnav { gap: 6px; flex-shrink: 0; }
+  .topnav .btn-sm { padding: 8px 11px; font-size: 0.8rem; white-space: nowrap; }
+  .app-head { min-width: 0; }
+  .app-head > * { min-width: 0; }
+  .app-head .eyebrow { font-size: 0.62rem; letter-spacing: 0.1em; overflow-wrap: anywhere; }
+  .chip-card { min-width: 0; }
+  .chip-card strong { overflow-wrap: anywhere; }
+  .mobile-tab { min-width: 0; }
+  .quote-bar { margin-inline: 0; }
+}
+
+/* ---------- Website ---------- */
+/* ---------- Authentication Pages ---------- */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+}
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  margin: 40px 20px;
+}
+.auth-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+.auth-header .brand-mark {
+  width: 48px; height: 48px;
+}
+.auth-header .brand-wordmark {
+  font-size: 1.5rem;
+}
+.auth-header h1 {
+  font-size: 2rem;
+  margin: 16px 0 8px;
+}
+.auth-subtitle {
+  color: var(--warm-muted-text);
+  font-size: 0.95rem;
+}
+.auth-form {
+  margin-top: 24px;
+}
+.auth-footer {
+  margin-top: 24px;
+  text-align: center;
+  color: var(--warm-muted-text);
+}
+.auth-footer p {
+  margin-bottom: 12px;
+}
+.auth-footer .btn {
+  margin-top: 8px;
+}
+
+/* Auth form styles */
+.form-group {
+  margin-bottom: 16px;
+}
+.form-group label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  color: var(--royal-graphite);
+}
+.form-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--platinum);
+  border-radius: 10px;
+  background: var(--royal-porcelain);
+  color: var(--royal-graphite);
+  font: inherit;
+}
+.form-group input:focus {
+  outline: 2px solid var(--royal-champagne);
+  outline-offset: 1px;
+}
+.password-input {
+  position: relative;
+}
+.password-input input {
+  padding-right: 40px;
+}
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+.password-hint {
+  margin-top: 6px;
+  color: var(--warm-muted-text);
+  font-size: 0.82rem;
+}
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.form-actions .remember-me {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--warm-muted-text);
+  font-size: 0.88rem;
+}
+.form-actions .remember-me input {
+  width: auto;
+}
+.form-actions .forgot-password {
+  color: var(--royal-champagne);
+  text-decoration: none;
+  font-size: 0.88rem;
+}
+.form-actions .forgot-password:hover {
+  text-decoration: underline;
+}
+.auth-footer {
+  text-align: center;
+  margin-top: 24px;
+}
+.auth-footer p {
+  color: var(--warm-muted-text);
+  margin-bottom: 12px;
 }
