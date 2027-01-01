@@ -36,7 +36,6 @@ function loadBookings(): LocalBooking[] {
 const SLOTS = ["Today · 10–12 window", "Today · 12–2 window", "Today · 4–6 window", "Tomorrow · 9–11 window", "Tomorrow · 4–6 window"];
 
 export default function App() {
-  // Deep links (also used for report screenshots): ?view=portal&role=guard|worker|admin|resident
   const params = new URLSearchParams(window.location.search);
   const initialRole = params.get("role");
   const [view, setView] = useState<"site" | "portal">(params.get("view") === "portal" ? "portal" : "site");
@@ -94,7 +93,7 @@ export default function App() {
             <button className="navlink" onClick={() => setView("site")}>Website</button>
           )}
           <button className="btn btn-primary btn-sm" onClick={() => setView("portal")}>
-            Open society portal
+            Open shop portal
           </button>
         </nav>
       </header>
@@ -298,7 +297,7 @@ function Site({ bookings, openPortal }: { bookings: LocalBooking[]; openPortal: 
           <article className="dark-card pilot-targets">
             <span className="sc-number">30</span>
             <h3>Days that decide it</h3>
-            <p>The pilot is judged on measured targets, agreed with your facility team on day one:</p>
+            <p>The pilot is judged on measured thresholds, agreed with your facility team on day one:</p>
             <ul>
               <li>Bookings completed per week</li>
               <li>Gate entry time vs the paper register</li>
@@ -593,7 +592,7 @@ function Portal(p: PortalProps) {
       <div className="app-head">
         <div>
           <p className="eyebrow dark">{SAMPLE_SOCIETY}</p>
-          <h2>Society portal</h2>
+          <h2>Shop portal</h2>
           <p className="muted">One job board, four roles. Book as a resident, verify at the gate, complete as the worker, settle as admin — every action updates the same flow.</p>
         </div>
         <div className="app-actions">
@@ -645,351 +644,351 @@ function Portal(p: PortalProps) {
                     {SLOTS.map((s) => <option key={s}>{s}</option>)}
                   </select>
                 </label>
-              </div>
-              <label className="field">Describe the issue
-                <textarea rows={3} value={issue} onChange={(e) => setIssue(e.target.value)} placeholder="e.g. Kitchen sink leaking at the pipe joint, water dripping since morning…" />
-              </label>
-              <div className="attach-row">
-                <label className="btn btn-ghost-dark btn-sm attach-btn">
-                  Attach a photo
-                  <input
-                    type="file"
-                    accept="image/*"
-                    hidden
-                    onChange={(e) => setPhotoName(e.target.files?.[0]?.name ?? "")}
-                  />
+                <label className="field">Describe the issue
+                  <textarea rows={3} value={issue} onChange={(e) => setIssue(e.target.value)} placeholder="e.g. Kitchen sink leaking at the pipe joint, water dripping since morning…" />
                 </label>
-                {photoName && <span className="chip-attached">{photoName}</span>}
-                <label className="emergency-toggle">
-                  <input type="checkbox" checked={emergency} onChange={(e) => setEmergency(e.target.checked)} />
-                  Emergency — today itself
-                </label>
-              </div>
-              <div className="quote-bar">
-                <div>
-                  <span className="quote-bar-label">Society fixed fare</span>
-                  <strong>{formatINR(rate.baseFare)}</strong>
-                  <span className="quote-bar-note"> · materials at MRP + disclosed markup · no bargaining</span>
+                <div className="attach-row">
+                  <label className="btn btn-ghost-dark btn-sm attach-btn">
+                    Attach a photo
+                    <input
+                      type="file"
+                      accept="image/*"
+                      hidden
+                      onChange={(e) => setPhotoName(e.target.files?.[0]?.name ?? "")}
+                    />
+                  </label>
+                  {photoName && <span className="chip-attached">{photoName}</span>}
+                  <label className="emergency-toggle">
+                    <input type="checkbox" checked={emergency} onChange={(e) => setEmergency(e.target.checked)} />
+                    Emergency — today itself
+                  </label>
                 </div>
-                <button className="btn btn-primary" type="submit">Confirm booking</button>
-              </div>
-            </form>
-          </section>
+                <div className="quote-bar">
+                  <div>
+                    <span className="quote-bar-label">Society fixed fare</span>
+                    <strong>{formatINR(rate.baseFare)}</strong>
+                    <span className="quote-bar-note"> · materials at MRP + disclosed markup · no bargaining</span>
+                  </div>
+                  <button className="btn btn-primary" type="submit">Confirm booking</button>
+                </div>
+              </form>
+            </section>
 
-          <section className="panel" id="res-jobs">
-            <h3>My bookings</h3>
-            {myBookings.length === 0 ? (
-              <p className="empty">No bookings yet for {residentName} · {flat}. Book your first service above.</p>
-            ) : (
-              <div className="list">
-                {myBookings.map((b) => (
-                  <article className="booking-card" key={b.id}>
-                    <div className="booking-top">
-                      <strong>{b.category}</strong>
-                      <span className={statusPill(b.status)}>{b.status}</span>
-                    </div>
-                    <p className="muted">{b.issue}</p>
-                    <p className="muted">{b.slotLabel} · {workerName(b.workerId)}{b.workerId ? ` · ★ ${WORKERS.find((w) => w.id === b.workerId)?.rating.toFixed(1)}` : ""}</p>
-                    {(b.priority === "Emergency" || b.photoName) && (
-                      <p className="muted">{b.priority === "Emergency" ? "Emergency job · " : ""}{b.photoName ? `Photo attached: ${b.photoName}` : ""}</p>
-                    )}
-                    <JobTimeline status={b.status} />
-                    <div className="pass-box">
-                      <span className="pass-label">GATE PASS — show this code</span>
-                      <span className="pass-code">{b.passCode}</span>
-                      <span className="pass-sub">{b.flat} · {b.slotLabel}</span>
-                    </div>
-                    <p className="muted">Fare <strong>{formatINR(totalCharged(b))}</strong> (fixed {formatINR(b.baseFare)}{b.materialCost ? ` + materials ${formatINR(b.materialCost)}` : ""})</p>
-                    {(b.status === "Requested" || b.status === "Assigned") && (
+            <section className="panel" id="res-jobs">
+              <h3>My bookings</h3>
+              {myBookings.length === 0 ? (
+                <p className="empty">No bookings yet for {residentName} · {flat}. Book your first service above.</p>
+              ) : (
+                <div className="list">
+                  {myBookings.map((b) => (
+                    <article className="booking-card" key={b.id}>
+                      <div className="booking-top">
+                        <strong>{b.category}</strong>
+                        <span className={statusPill(b.status)}>{b.status}</span>
+                      </div>
+                      <p className="muted">{b.issue}</p>
+                      <p className="muted">{b.slotLabel} · {workerName(b.workerId)}{b.workerId ? ` · ★ ${WORKERS.find((w) => w.id === b.workerId)?.rating.toFixed(1)}` : ""}</p>
+                      {(b.priority === "Emergency" || b.photoName) && (
+                        <p className="muted">{b.priority === "Emergency" ? "Emergency job · " : ""}{b.photoName ? `Photo attached: ${b.photoName}` : ""}</p>
+                      )}
+                      <JobTimeline status={b.status} />
+                      <div className="pass-box">
+                        <span className="pass-label">GATE PASS — show this code</span>
+                        <span className="pass-code">{b.passCode}</span>
+                        <span className="pass-sub">{b.flat} · {b.slotLabel}</span>
+                      </div>
+                      <p className="muted">Fare <strong>{formatINR(totalCharged(b))}</strong> (fixed {formatINR(b.baseFare)}{b.materialCost ? ` + materials ${formatINR(b.materialCost)}` : ""})</p>
+                      {(b.status === "Requested" || b.status === "Assigned") && (
+                        <div className="status-actions">
+                          <button className="btn btn-ghost-dark btn-sm" onClick={() => { p.patch(b.id, { status: "Cancelled" }); p.flash(`${b.passCode} cancelled. No charge.`); }}>
+                            Cancel booking
+                          </button>
+                        </div>
+                      )}
+                      {b.status === "Awaiting confirmation" && (
+                        <div className="status-actions">
+                          <button className="btn btn-primary btn-sm" onClick={() => { p.patch(b.id, { status: "Completed" }); p.flash(`Confirmed ✓ ${b.passCode} settled at ${formatINR(totalCharged(b))}.`); }}>
+                            Confirm job done{b.otp ? ` (OTP ${b.otp})` : ""}
+                          </button>
+                        </div>
+                      )}
+                      {b.status === "Completed" && !b.rating && (
+                        <div className="status-actions rate-row">
+                          <span className="muted">Rate this job:</span>
+                          {[1, 2, 3, 4, 5].map((s) => (
+                            <button key={s} type="button" className="star-btn" aria-label={`Rate ${s} stars`} onClick={() => { p.patch(b.id, { rating: s }); p.flash(`Thanks — rated ★${s} for ${b.passCode}.`); }}>★</button>
+                          ))}
+                        </div>
+                      )}
+                      {b.status === "Completed" && b.rating && <p className="muted">You rated this job ★{b.rating}</p>}
+                    </article>
+                  ))}
+                </div>
+              )}
+            </section>
+          </>
+        )}
+
+        {p.role === "guard" && (
+          <>
+            <section className="panel" id="guard-verify">
+              <h3>Verify a gate pass</h3>
+              <p className="muted">Worker shows their booking code at the gate. Match it here before allowing entry — no code, no entry for booked work.</p>
+              <form
+                className="inline-form"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const code = guardCode.trim().toUpperCase();
+                  const found = p.bookings.find((b) => b.passCode.toUpperCase() === code);
+                  setGuardCheckedCode(code);
+                  if (!found) p.fail(`No booking found for ${code}. Do not allow entry on this code.`);
+                }}
+              >
+                <input
+                  className="search inline-input"
+                  placeholder="Enter pass code — try BF-2401"
+                  value={guardCode}
+                  onChange={(e) => setGuardCode(e.target.value)}
+                  aria-label="Gate pass code"
+                />
+                <button className="btn btn-primary" type="submit">Verify pass</button>
+              </form>
+              {guardCheckedCode && guardFound && (
+                <div className="guard-result">
+                  <p>
+                    <span className={statusPill(guardFound.status)}>{guardFound.status}</span>{" "}
+                    <strong>{workerName(guardFound.workerId)}</strong> · {guardFound.category} · {guardFound.flat}
+                  </p>
+                  <p className="muted">{guardFound.issue} — booked for {guardFound.slotLabel}.</p>
+                  {guardFound.status === "Assigned" && (
+                    <button className="btn btn-primary btn-sm" onClick={() => { p.patch(guardFound.id, { status: "Checked-in", checkedInLabel: "Checked in · Guard verified" }); p.flash(`${guardFound.passCode} checked in ✓ Worker may proceed to ${guardFound.flat}.`); }}>
+                      Verify &amp; allow entry
+                    </button>
+                  )}
+                  {guardFound.status === "Checked-in" && <p className="muted">{guardFound.checkedInLabel ?? "Checked in"} — worker is inside.</p>}
+                  {guardFound.exited && <p className="muted">Exit logged ✓</p>}
+                </div>
+              )}
+              {guardCheckedCode && !guardFound && <p className="banner err">No booking for {guardCheckedCode} — entry not allowed on this code.</p>}
+            </section>
+
+            <section className="panel" id="guard-expected">
+              <h3>Expected today — society-approved workers only</h3>
+              <input className="search" placeholder="Filter by pass, worker, flat or service…" value={guardQuery} onChange={(e) => setGuardQuery(e.target.value)} aria-label="Filter expected workers" />
+              {filteredExpected.length === 0 ? (
+                <p className="empty">Nobody matches right now. Bookings appear here the moment a resident or the facility team creates them.</p>
+              ) : (
+                <div className="table-scroll">
+                  <table>
+                    <thead><tr><th>Pass</th><th>Worker</th><th>Trade</th><th>Flat / Area</th><th>Window</th><th>Status</th><th>Gate</th></tr></thead>
+                    <tbody>
+                      {filteredExpected.map((b) => (
+                        <tr key={b.id}>
+                          <td data-label="Pass"><strong>{b.passCode}</strong></td>
+                          <td data-label="Worker">{workerName(b.workerId)}</td>
+                          <td data-label="Trade">{b.category}</td>
+                          <td data-label="Flat / Area">{b.flat}</td>
+                          <td data-label="Window">{b.slotLabel}</td>
+                          <td data-label="Status"><span className={statusPill(b.status)}>{b.status}</span>{b.exited ? " · exited ✓" : ""}</td>
+                          <td data-label="Gate">
+                            <span className="gate-actions">
+                              {b.status === "Assigned" && (
+                                <button className="btn btn-primary btn-sm" onClick={() => { p.patch(b.id, { status: "Checked-in", checkedInLabel: "Checked in · Guard verified" }); p.flash(`${b.passCode} checked in ✓`); }}>Check in</button>
+                              )}
+                              {["In progress", "Awaiting confirmation", "Completed"].includes(b.status) && !b.exited && (
+                                <button className="btn btn-ghost-dark btn-sm" onClick={() => { p.patch(b.id, { exited: true }); p.flash(`${b.passCode} exit logged ✓`); }}>Log exit</button>
+                              )}
+                            </span>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </section>
+          </>
+        )}
+
+        {p.role === "worker" && (
+          <>
+            <section className="panel" id="worker-earnings">
+              <h3>I am</h3>
+              <label className="field worker-select">Worker profile
+                <select value={workerId} onChange={(e) => setWorkerId(e.target.value)}>
+                  {WORKERS.map((w) => (
+                    <option key={w.id} value={w.id}>{w.name} — {w.trade} · ★ {w.rating.toFixed(1)} · {w.jobsDone} jobs</option>
+                  ))}
+                </select>
+              </label>
+              {selectedWorker && (
+                <p className="muted">
+                  Society-verified ✓ · {selectedWorker.availability} · {selectedWorker.weeklyPayoutNote} · Commission {COMMISSION_PCT}% on labour only — materials are always paid to you in full.
+                </p>
+              )}
+              <div className="kpis worker-kpis">
+                <Kpi label="Completed jobs" value={String(workerCompleted.length)} sub="in this demo board" />
+                <Kpi label="Payout earned" value={formatINR(workerPayoutDue)} sub="paid every Friday · UPI" />
+                <Kpi label="Platform fee (labour)" value={formatINR(workerCompleted.reduce((s, b) => s + platformFee(b), 0))} sub={`${COMMISSION_PCT}% · materials exempt`} />
+              </div>
+            </section>
+
+            <section className="panel" id="worker-jobs">
+              <h3>My jobs — {selectedWorker?.name}</h3>
+              {workerJobs.length === 0 ? (
+                <p className="empty">No jobs assigned to {selectedWorker?.name} yet. Book this trade as a resident and watch it land here.</p>
+              ) : (
+                <div className="list">
+                  {workerJobs.map((b) => (
+                    <article className="booking-card" key={b.id}>
+                      <div className="booking-top">
+                        <strong>{b.category} · {b.passCode}</strong>
+                        <span className={statusPill(b.status)}>{b.status}</span>
+                      </div>
+                      <p className="muted">{b.issue}</p>
+                      <p className="muted">{b.flat} · {b.slotLabel} · Fixed fare {formatINR(b.baseFare)}{b.materialCost ? ` + materials ${formatINR(b.materialCost)}` : ""} · Your payout {formatINR(workerPayout(b))}</p>
+                      <JobTimeline status={b.status} />
                       <div className="status-actions">
-                        <button className="btn btn-ghost-dark btn-sm" onClick={() => { p.patch(b.id, { status: "Cancelled" }); p.flash(`${b.passCode} cancelled. No charge.`); }}>
-                          Cancel booking
-                        </button>
+                        {(b.status === "Assigned" || b.status === "Checked-in") && (
+                          <button className="btn btn-primary btn-sm" onClick={() => p.patch(b.id, { status: "In progress" })}>Start job</button>
+                        )}
+                        {b.status === "In progress" && (
+                          <>
+                            <input
+                              className="material-input"
+                              inputMode="numeric"
+                              placeholder="Materials ₹ (0 if none)"
+                              value={materials[b.id] ?? ""}
+                              onChange={(e) => setMaterials((m) => ({ ...m, [b.id]: e.target.value }))}
+                              aria-label={`Material cost for ${b.passCode}`}
+                            />
+                            <button className="btn btn-primary btn-sm" onClick={() => completeJob(b)}>Complete job</button>
+                          </>
+                        )}
+                        {b.status === "Awaiting confirmation" && <span className="muted">Waiting for resident confirmation{b.otp ? ` — share OTP ${b.otp}` : ""}.</span>}
+                        {b.status === "Completed" && <span className="muted">Settled ✓ Payout {formatINR(workerPayout(b))} on Friday.</span>}
                       </div>
-                    )}
-                    {b.status === "Awaiting confirmation" && (
-                      <div className="status-actions">
-                        <button className="btn btn-primary btn-sm" onClick={() => { p.patch(b.id, { status: "Completed" }); p.flash(`Confirmed ✓ ${b.passCode} settled at ${formatINR(totalCharged(b))}.`); }}>
-                          Confirm job done{b.otp ? ` (OTP ${b.otp})` : ""}
-                        </button>
-                      </div>
-                    )}
-                    {b.status === "Completed" && !b.rating && (
-                      <div className="status-actions rate-row">
-                        <span className="muted">Rate this job:</span>
-                        {[1, 2, 3, 4, 5].map((s) => (
-                          <button key={s} type="button" className="star-btn" aria-label={`Rate ${s} stars`} onClick={() => { p.patch(b.id, { rating: s }); p.flash(`Thanks — rated ★${s} for ${b.passCode}.`); }}>★</button>
-                        ))}
-                      </div>
-                    )}
-                    {b.status === "Completed" && b.rating && <p className="muted">You rated this job ★{b.rating}</p>}
-                  </article>
+                    </article>
+                  ))}
+                </div>
+              )}
+            </section>
+          </>
+        )}
+
+        {p.role === "admin" && (
+          <>
+            <section className="kpis">
+              <Kpi label="Total jobs" value={String(p.bookings.length)} sub="resident + facility" />
+              <Kpi label="Open jobs" value={String(p.bookings.filter((b) => b.status !== "Completed").length)} sub="needs attention today" />
+              <Kpi label="Completed" value={String(completed.length)} sub="settled in demo" />
+              <Kpi label="Platform commission" value={formatINR(commissionEarned)} sub={`${COMMISSION_PCT}% on labour only`} />
+            </section>
+
+            <section className="panel">
+              <h3>Raise a common-area job (society pays)</h3>
+              <form onSubmit={submitAdminJob}>
+                <div className="form-grid">
+                  <label className="field">Service
+                    <select value={adminCategory} onChange={(e) => setAdminCategory(e.target.value as Category)}>
+                      {RATES.map((r) => <option key={r.category} value={r.category}>{r.title} — {formatINR(r.baseFare)}</option>)}
+                    </select>
+                  </label>
+                  <label className="field">Location / issue
+                    <input value={adminIssue} onChange={(e) => setAdminIssue(e.target.value)} placeholder="e.g. Tower A pump room — seal leakage" />
+                  </label>
+                </div>
+                <button className="btn btn-primary" type="submit">Raise facility ticket</button>
+                <span className="hint inline-hint">Lands on the society's monthly statement — workers still paid weekly by the platform.</span>
+              </form>
+            </section>
+
+            <section className="panel" id="admin-settle">
+              <h3>Monthly settlement (demo)</h3>
+              <div className="kpis">
+                <Kpi label="Resident collections" value={formatINR(residentCollections.reduce((s, b) => s + totalCharged(b), 0))} sub={`${residentCollections.length} flat jobs · UPI`} />
+                <Kpi label="Society payable" value={formatINR(societyPayable.reduce((s, b) => s + totalCharged(b), 0))} sub={`${societyPayable.length} common-area jobs · monthly invoice`} />
+                <Kpi label="Worker payouts due" value={formatINR(payoutsDue)} sub="every Friday · UPI" />
+                <Kpi label="Platform commission" value={formatINR(commissionEarned)} sub="labour only · materials exempt" />
+              </div>
+              {completed.length === 0 ? (
+                <p className="empty">No completed jobs yet — complete one as Worker, confirm as Resident, and settlement appears here.</p>
+              ) : (
+                <div className="table-scroll">
+                  <table>
+                    <thead><tr><th>Pass</th><th>Payer</th><th>Job</th><th>Worker payout</th><th>Platform fee</th><th>Total</th></tr></thead>
+                    <tbody>
+                      {completed.map((b) => (
+                        <tr key={b.id}>
+                          <td>{b.passCode}</td>
+                          <td>{b.societyJob ? "Society (monthly)" : b.residentName}</td>
+                          <td>{b.category} · {b.flat}</td>
+                          <td>{formatINR(workerPayout(b))}</td>
+                          <td>{formatINR(platformFee(b))}</td>
+                          <td><strong>{formatINR(totalCharged(b))}</strong></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </section>
+
+            <section className="panel" id="admin-board">
+              <h3>Live job board</h3>
+              <div className="filter-row" role="group" aria-label="Filter jobs">
+                {["All", "Open", "Completed", "Society", "Emergency"].map((f) => (
+                  <button key={f} type="button" className={adminFilter === f ? "tab active" : "tab"} onClick={() => setAdminFilter(f)}>{f}</button>
                 ))}
               </div>
-            )}
-          </section>
-        </>
-      )}
-
-      {p.role === "guard" && (
-        <>
-          <section className="panel" id="guard-verify">
-            <h3>Verify a gate pass</h3>
-            <p className="muted">Worker shows their booking code at the gate. Match it here before allowing entry — no code, no entry for booked work.</p>
-            <form
-              className="inline-form"
-              onSubmit={(e) => {
-                e.preventDefault();
-                const code = guardCode.trim().toUpperCase();
-                const found = p.bookings.find((b) => b.passCode.toUpperCase() === code);
-                setGuardCheckedCode(code);
-                if (!found) p.fail(`No booking found for ${code}. Do not allow entry on this code.`);
-              }}
-            >
-              <input
-                className="search inline-input"
-                placeholder="Enter pass code — try BF-2401"
-                value={guardCode}
-                onChange={(e) => setGuardCode(e.target.value)}
-                aria-label="Gate pass code"
-              />
-              <button className="btn btn-primary" type="submit">Verify pass</button>
-            </form>
-            {guardCheckedCode && guardFound && (
-              <div className="guard-result">
-                <p>
-                  <span className={statusPill(guardFound.status)}>{guardFound.status}</span>{" "}
-                  <strong>{workerName(guardFound.workerId)}</strong> · {guardFound.category} · {guardFound.flat}
-                </p>
-                <p className="muted">{guardFound.issue} — booked for {guardFound.slotLabel}.</p>
-                {guardFound.status === "Assigned" && (
-                  <button className="btn btn-primary btn-sm" onClick={() => { p.patch(guardFound.id, { status: "Checked-in", checkedInLabel: "Checked in · Guard verified" }); p.flash(`${guardFound.passCode} checked in ✓ Worker may proceed to ${guardFound.flat}.`); }}>
-                    Verify &amp; allow entry
-                  </button>
-                )}
-                {guardFound.status === "Checked-in" && <p className="muted">{guardFound.checkedInLabel ?? "Checked in"} — worker is inside.</p>}
-                {guardFound.exited && <p className="muted">Exit logged ✓</p>}
-              </div>
-            )}
-            {guardCheckedCode && !guardFound && <p className="banner err">No booking for {guardCheckedCode} — entry not allowed on this code.</p>}
-          </section>
-
-          <section className="panel" id="guard-expected">
-            <h3>Expected today — society-approved workers only</h3>
-            <input className="search" placeholder="Filter by pass, worker, flat or service…" value={guardQuery} onChange={(e) => setGuardQuery(e.target.value)} aria-label="Filter expected workers" />
-            {filteredExpected.length === 0 ? (
-              <p className="empty">Nobody matches right now. Bookings appear here the moment a resident or the facility team creates them.</p>
-            ) : (
+              <input className="search" placeholder="Search pass, resident, flat, worker…" value={adminQuery} onChange={(e) => setAdminQuery(e.target.value)} aria-label="Search jobs" />
               <div className="table-scroll">
                 <table>
-                  <thead><tr><th>Pass</th><th>Worker</th><th>Trade</th><th>Flat / Area</th><th>Window</th><th>Status</th><th>Gate</th></tr></thead>
+                  <thead><tr><th>Pass</th><th>Flat / Area</th><th>Resident</th><th>Service</th><th>Worker</th><th>Fare</th><th>Status</th></tr></thead>
                   <tbody>
-                    {filteredExpected.map((b) => (
+                    {adminFiltered.map((b) => (
                       <tr key={b.id}>
                         <td data-label="Pass"><strong>{b.passCode}</strong></td>
-                        <td data-label="Worker">{workerName(b.workerId)}</td>
-                        <td data-label="Trade">{b.category}</td>
                         <td data-label="Flat / Area">{b.flat}</td>
-                        <td data-label="Window">{b.slotLabel}</td>
-                        <td data-label="Status"><span className={statusPill(b.status)}>{b.status}</span>{b.exited ? " · exited ✓" : ""}</td>
-                        <td data-label="Gate">
-                          <span className="gate-actions">
-                            {b.status === "Assigned" && (
-                              <button className="btn btn-primary btn-sm" onClick={() => { p.patch(b.id, { status: "Checked-in", checkedInLabel: "Checked in · Guard verified" }); p.flash(`${b.passCode} checked in ✓`); }}>Check in</button>
-                            )}
-                            {["In progress", "Awaiting confirmation", "Completed"].includes(b.status) && !b.exited && (
-                              <button className="btn btn-ghost-dark btn-sm" onClick={() => { p.patch(b.id, { exited: true }); p.flash(`${b.passCode} exit logged ✓`); }}>Log exit</button>
-                            )}
-                          </span>
-                        </td>
+                        <td data-label="Resident">{b.residentName}</td>
+                        <td data-label="Service">{b.category}{b.societyJob ? " · Society" : ""}{b.priority === "Emergency" ? " · Emergency" : ""}</td>
+                        <td data-label="Worker">{workerName(b.workerId)}</td>
+                        <td data-label="Fare">{formatINR(totalCharged(b))}</td>
+                        <td data-label="Status"><span className={statusPill(b.status)}>{b.status}</span></td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
-            )}
-          </section>
-        </>
-      )}
+            </section>
 
-      {p.role === "worker" && (
-        <>
-          <section className="panel" id="worker-earnings">
-            <h3>I am</h3>
-            <label className="field worker-select">Worker profile
-              <select value={workerId} onChange={(e) => setWorkerId(e.target.value)}>
-                {WORKERS.map((w) => (
-                  <option key={w.id} value={w.id}>{w.name} — {w.trade} · ★ {w.rating.toFixed(1)} · {w.jobsDone} jobs</option>
-                ))}
-              </select>
-            </label>
-            {selectedWorker && (
-              <p className="muted">
-                Society-verified ✓ · {selectedWorker.availability} · {selectedWorker.weeklyPayoutNote} · Commission {COMMISSION_PCT}% on labour only — materials are always paid to you in full.
-              </p>
-            )}
-            <div className="kpis worker-kpis">
-              <Kpi label="Completed jobs" value={String(workerCompleted.length)} sub="in this demo board" />
-              <Kpi label="Payout earned" value={formatINR(workerPayoutDue)} sub="paid every Friday · UPI" />
-              <Kpi label="Platform fee (labour)" value={formatINR(workerCompleted.reduce((s, b) => s + platformFee(b), 0))} sub={`${COMMISSION_PCT}% · materials exempt`} />
-            </div>
-          </section>
-
-          <section className="panel" id="worker-jobs">
-            <h3>My jobs — {selectedWorker?.name}</h3>
-            {workerJobs.length === 0 ? (
-              <p className="empty">No jobs assigned to {selectedWorker?.name} yet. Book this trade as a resident and watch it land here.</p>
-            ) : (
-              <div className="list">
-                {workerJobs.map((b) => (
-                  <article className="booking-card" key={b.id}>
-                    <div className="booking-top">
-                      <strong>{b.category} · {b.passCode}</strong>
-                      <span className={statusPill(b.status)}>{b.status}</span>
-                    </div>
-                    <p className="muted">{b.issue}</p>
-                    <p className="muted">{b.flat} · {b.slotLabel} · Fixed fare {formatINR(b.baseFare)}{b.materialCost ? ` + materials ${formatINR(b.materialCost)}` : ""} · Your payout {formatINR(workerPayout(b))}</p>
-                    <JobTimeline status={b.status} />
-                    <div className="status-actions">
-                      {(b.status === "Assigned" || b.status === "Checked-in") && (
-                        <button className="btn btn-primary btn-sm" onClick={() => p.patch(b.id, { status: "In progress" })}>Start job</button>
-                      )}
-                      {b.status === "In progress" && (
-                        <>
-                          <input
-                            className="material-input"
-                            inputMode="numeric"
-                            placeholder="Materials ₹ (0 if none)"
-                            value={materials[b.id] ?? ""}
-                            onChange={(e) => setMaterials((m) => ({ ...m, [b.id]: e.target.value }))}
-                            aria-label={`Material cost for ${b.passCode}`}
-                          />
-                          <button className="btn btn-primary btn-sm" onClick={() => completeJob(b)}>Complete job</button>
-                        </>
-                      )}
-                      {b.status === "Awaiting confirmation" && <span className="muted">Waiting for resident confirmation{b.otp ? ` — share OTP ${b.otp}` : ""}.</span>}
-                      {b.status === "Completed" && <span className="muted">Settled ✓ Payout {formatINR(workerPayout(b))} on Friday.</span>}
-                    </div>
-                  </article>
-                ))}
-              </div>
-            )}
-          </section>
-        </>
-      )}
-
-      {p.role === "admin" && (
-        <>
-          <section className="kpis">
-            <Kpi label="Total jobs" value={String(p.bookings.length)} sub="resident + facility" />
-            <Kpi label="Open jobs" value={String(p.bookings.filter((b) => b.status !== "Completed").length)} sub="needs attention today" />
-            <Kpi label="Completed" value={String(completed.length)} sub="settled in demo" />
-            <Kpi label="Platform commission" value={formatINR(commissionEarned)} sub={`${COMMISSION_PCT}% on labour only`} />
-          </section>
-
-          <section className="panel">
-            <h3>Raise a common-area job (society pays)</h3>
-            <form onSubmit={submitAdminJob}>
-              <div className="form-grid">
-                <label className="field">Service
-                  <select value={adminCategory} onChange={(e) => setAdminCategory(e.target.value as Category)}>
-                    {RATES.map((r) => <option key={r.category} value={r.category}>{r.title} — {formatINR(r.baseFare)}</option>)}
-                  </select>
-                </label>
-                <label className="field">Location / issue
-                  <input value={adminIssue} onChange={(e) => setAdminIssue(e.target.value)} placeholder="e.g. Tower A pump room — seal leakage" />
-                </label>
-              </div>
-              <button className="btn btn-primary" type="submit">Raise facility ticket</button>
-              <span className="hint inline-hint">Lands on the society's monthly statement — workers still paid weekly by the platform.</span>
-            </form>
-          </section>
-
-          <section className="panel" id="admin-settle">
-            <h3>Monthly settlement (demo)</h3>
-            <div className="kpis">
-              <Kpi label="Resident collections" value={formatINR(residentCollections.reduce((s, b) => s + totalCharged(b), 0))} sub={`${residentCollections.length} flat jobs · UPI`} />
-              <Kpi label="Society payable" value={formatINR(societyPayable.reduce((s, b) => s + totalCharged(b), 0))} sub={`${societyPayable.length} common-area jobs · monthly invoice`} />
-              <Kpi label="Worker payouts due" value={formatINR(payoutsDue)} sub="every Friday · UPI" />
-              <Kpi label="Platform commission" value={formatINR(commissionEarned)} sub="labour only · materials exempt" />
-            </div>
-            {completed.length === 0 ? (
-              <p className="empty">No completed jobs yet — complete one as Worker, confirm as Resident, and settlement appears here.</p>
-            ) : (
+            <section className="panel" id="admin-workers">
+              <h3>Society-approved worker pool</h3>
               <div className="table-scroll">
                 <table>
-                  <thead><tr><th>Pass</th><th>Payer</th><th>Job</th><th>Worker payout</th><th>Platform fee</th><th>Total</th></tr></thead>
+                  <thead><tr><th>Worker</th><th>Trade</th><th>Rating</th><th>Jobs done</th><th>Verified</th><th>Availability</th><th>Payout</th></tr></thead>
                   <tbody>
-                    {completed.map((b) => (
-                      <tr key={b.id}>
-                        <td>{b.passCode}</td>
-                        <td>{b.societyJob ? "Society (monthly)" : b.residentName}</td>
-                        <td>{b.category} · {b.flat}</td>
-                        <td>{formatINR(workerPayout(b))}</td>
-                        <td>{formatINR(platformFee(b))}</td>
-                        <td><strong>{formatINR(totalCharged(b))}</strong></td>
+                    {WORKERS.map((w) => (
+                      <tr key={w.id}>
+                        <td><strong>{w.name}</strong></td>
+                        <td>{w.trade}</td>
+                        <td>★ {w.rating.toFixed(1)}</td>
+                        <td>{w.jobsDone}</td>
+                        <td>{w.verified ? "Society approved ✓" : "Pending"}</td>
+                        <td>{w.availability}</td>
+                        <td>{w.weeklyPayoutNote}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
-            )}
-          </section>
-
-          <section className="panel" id="admin-board">
-            <h3>Live job board</h3>
-            <div className="filter-row" role="group" aria-label="Filter jobs">
-              {["All", "Open", "Completed", "Society", "Emergency"].map((f) => (
-                <button key={f} type="button" className={adminFilter === f ? "tab active" : "tab"} onClick={() => setAdminFilter(f)}>{f}</button>
-              ))}
-            </div>
-            <input className="search" placeholder="Search pass, resident, flat, worker…" value={adminQuery} onChange={(e) => setAdminQuery(e.target.value)} aria-label="Search jobs" />
-            <div className="table-scroll">
-              <table>
-                <thead><tr><th>Pass</th><th>Flat / Area</th><th>Resident</th><th>Service</th><th>Worker</th><th>Fare</th><th>Status</th></tr></thead>
-                <tbody>
-                  {adminFiltered.map((b) => (
-                    <tr key={b.id}>
-                      <td data-label="Pass"><strong>{b.passCode}</strong></td>
-                      <td data-label="Flat / Area">{b.flat}</td>
-                      <td data-label="Resident">{b.residentName}</td>
-                      <td data-label="Service">{b.category}{b.societyJob ? " · Society" : ""}{b.priority === "Emergency" ? " · Emergency" : ""}</td>
-                      <td data-label="Worker">{workerName(b.workerId)}</td>
-                      <td data-label="Fare">{formatINR(totalCharged(b))}</td>
-                      <td data-label="Status"><span className={statusPill(b.status)}>{b.status}</span></td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <section className="panel" id="admin-workers">
-            <h3>Society-approved worker pool</h3>
-            <div className="table-scroll">
-              <table>
-                <thead><tr><th>Worker</th><th>Trade</th><th>Rating</th><th>Jobs done</th><th>Verified</th><th>Availability</th><th>Payout</th></tr></thead>
-                <tbody>
-                  {WORKERS.map((w) => (
-                    <tr key={w.id}>
-                      <td><strong>{w.name}</strong></td>
-                      <td>{w.trade}</td>
-                      <td>★ {w.rating.toFixed(1)}</td>
-                      <td>{w.jobsDone}</td>
-                      <td>{w.verified ? "Society approved ✓" : "Pending"}</td>
-                      <td>{w.availability}</td>
-                      <td>{w.weeklyPayoutNote}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="fine">Closed ecosystem rule: only society-approved workers can be assigned. Onboarding (ID, skill check, committee approval) happens before anyone appears in this pool.</p>
-          </section>
-        </>
-      )}
-    </main>
-  );
+              <p className="fine">Closed ecosystem rule: only society-approved workers can be assigned. Onboarding (ID, skill check, committee approval) happens before anyone appears in this pool.</p>
+            </section>
+          </>
+        )}
+      </main>
+    );
+  }
 }
 
 function RoleBtn({ active, onClick, label }: { active: boolean; onClick: () => void; label: string }) {
