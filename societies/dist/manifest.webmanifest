@@ -1,0 +1,12 @@
+{
+  "name": "BharatFlow Societies",
+  "short_name": "BF Societies",
+  "description": "Verified home & facility services for gated communities",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#171817",
+  "theme_color": "#171817",
+  "icons": [
+    { "src": "logo-mark.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "BharatFlow",
+  "short_name": "BharatFlow",
+  "description": "Retail inventory intelligence for independent Indian shops",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#171817",
+  "theme_color": "#171817",
+  "icons": [
+    { "src": "logo-mark.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
